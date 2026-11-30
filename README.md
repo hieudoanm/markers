@@ -283,14 +283,17 @@ client at the binary to let it build sites and inspect content:
 Tools: `markers_build` (build a site), `markers_list_pages`,
 `markers_render_markdown`, `markers_site_graph`, `markers_site_config`.
 
+`markers-mcp --http 127.0.0.1:8080` also accepts `--http <addr>` (and
+`--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve the
+same MCP surface over streamable HTTP at `http://<addr>/mcp` — the transport
+used by ChatGPT connectors and remote Claude clients. When a token is
+configured, every request must carry `Authorization: Bearer <token>`.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the contribution workflow and
+conventions.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-### Streamable HTTP
-
-`markers-mcp --http 127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
-`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
-streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
-connectors and remote Claude clients. When a token is configured, every
-request must carry `Authorization: Bearer <token>`.
