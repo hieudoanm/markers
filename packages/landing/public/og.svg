@@ -1,39 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Markers: turn Markdown into a docs site">
-  <title>Markers</title>
-  <rect width="1280" height="640" fill="#F8FAFC"/>
-
-  <!-- logo mark -->
-  <g transform="translate(15 94) scale(0.9)">
-    <g transform="translate(-24 38)">
-      <g fill="none" stroke="#F59E0B" stroke-width="16" stroke-linecap="round">
-        <path d="M352 110 A40 40 0 0 1 392 150"/>
-        <path d="M352 78 A72 72 0 0 1 424 150"/>
-        <path d="M352 46 A104 104 0 0 1 456 150"/>
-      </g>
-      <rect x="156" y="132" width="120" height="30" rx="10" fill="#111827"/>
-      <rect x="96" y="150" width="240" height="240" rx="40" fill="#1F2A44"/>
-      <rect x="124" y="180" width="184" height="100" rx="14" fill="#CFF5D8"/>
-      <g fill="#1F2A44">
-        <rect x="144" y="200" width="144" height="12" rx="6"/>
-        <rect x="144" y="226" width="104" height="12" rx="6"/>
-        <rect x="144" y="252" width="60" height="12" rx="6"/>
-      </g>
-      <g fill="#3B4A6B">
-        <circle cx="156" cy="336" r="20"/>
-        <circle cx="216" cy="336" r="20"/>
-        <circle cx="276" cy="336" r="20"/>
-      </g>
-      <circle cx="216" cy="336" r="8" fill="#F59E0B"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <g transform="translate(80 195) scale(0.2857)">
+  <rect width="420" height="420" fill="#2563eb" rx="72"/>
+  <g transform="translate(84.00 109.20) scale(0.3937)" fill="#ffffff">
+    <path d="M593.8 59.1H46.2C20.7 59.1 0 79.8 0 105.2v301.5c0 25.5 20.7 46.2 46.2 46.2h547.7c25.5 0 46.2-20.7 46.1-46.1V105.2c0-25.4-20.7-46.1-46.2-46.1zM338.5 360.6H277v-120l-61.5 76.9-61.5-76.9v120H92.3V151.4h61.5l61.5 76.9 61.5-76.9h61.5v209.2zm135.3 3.1L381.5 256H443V151.4h61.5V256H566z"/>
   </g>
-
-  <!-- text -->
-  <rect x="480" y="136" width="64" height="8" rx="4" fill="#F59E0B"/>
-  <text x="476" y="276" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="124" font-weight="800" fill="#1F2A44">Markers</text>
-  <text x="480" y="336" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" fill="#475569">Turn Markdown into a docs site.</text>
-  <text x="480" y="384" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" fill="#475569">No build step. Just HTML.</text>
-
-  <!-- pill -->
-  <rect x="480" y="430" width="480" height="68" rx="16" fill="#1F2A44"/>
-  <text x="512" y="474" font-family="'SF Mono', Menlo, Consolas, 'Courier New', monospace" font-size="30" fill="#CFF5D8">README.md  →  index.html</text>
+</g>
+  <text x="240" y="270" font-family="Inter, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#0c214e">markers</text>
+  <text x="242" y="335" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" fill="#4b5563">Markdown in, website out — plus a link map.</text>
+  <rect x="80" y="410" width="1040" height="2" fill="#e5e7eb"/>
+  <text x="82" y="470" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#6b7280">rust · static site generator</text>
+  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#2563eb">hieudoanm.github.io/markers/</text>
 </svg>

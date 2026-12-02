@@ -26,7 +26,7 @@ Back to the [workspace README](../../README.md) · [Wikipedia docs](../../packag
 - `normalize()` is pure string→string — keep it that way (no I/O).
 - **No live network in tests** — use `tests/fixtures/*.html`.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-wiki

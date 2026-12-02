@@ -23,7 +23,7 @@ Back to the [workspace README](../../README.md).
   `markers-cli`'s thin clap layer — business logic stays here.
 - MCP tools keep the `grobid_*` prefix and `grobid://` resource URIs.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-grobid

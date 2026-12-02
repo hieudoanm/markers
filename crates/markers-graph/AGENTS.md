@@ -15,7 +15,7 @@ Back to the [workspace README](../../README.md) · [Graph docs](../../packages/l
 - Node `id` is the page URL (`/guide/install/`); edges reference those ids —
   keep them consistent with `markers_site::site::url_for_source`.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-graph

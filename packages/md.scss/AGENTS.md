@@ -1,6 +1,6 @@
 # md.css Module — Agent Guide
 
-## Location
+## Overview
 
 This module was migrated into the `markers` repository (`packages/md.scss`). It
 remains a **standalone pnpm project** — the Cargo workspace does not build
@@ -29,7 +29,7 @@ it. `markers` ships a compiled copy embedded at
 - All spacing/borders/radii flow from `--md-*` tokens; never hard-code a colour or radius in core rules.
 - Any change to a token name or a core rule must be reflected in **every** theme palette (they should declare the same full set).
 
-## Verification
+## Validation
 
 - After changes: `pnpm run build`, then grep the expanded output, e.g. `grep -nE '\.md\.md-(dark|crimson|cerulean|emerald|saffron|lagoon|fuchsia)' dist/md.css` — each `.md.md-<theme>` block must be present once, and the shared `.md { color: var(--md-text); … }` rules must appear exactly once.
 - Link token check: `--md-link` must resolve — light `#2563eb`, dark `#60a5fa`, color themes their signature blue.
