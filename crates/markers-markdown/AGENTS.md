@@ -16,7 +16,7 @@ Back to the [workspace README](../../README.md) · [Markdown docs](../../package
   anchor links.
 - Only dependency is `pulldown-cmark` — resist adding markdown libraries.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-markdown

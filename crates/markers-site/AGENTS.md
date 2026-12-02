@@ -2,7 +2,7 @@
 
 Back to the [workspace README](../../README.md) · [Architecture](../../packages/landing/docs/architecture.md).
 
-## Hard rules
+## Rules
 
 - **Zero external dependencies** — this crate is the workspace's foundation;
   keep it that way (pure `std`).
@@ -25,7 +25,7 @@ Back to the [workspace README](../../README.md) · [Architecture](../../packages
   `pub`.
 - Tests are inline `#[cfg(test)]` modules; keep them dependency-free.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-site

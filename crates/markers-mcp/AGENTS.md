@@ -15,7 +15,7 @@ Back to the [workspace README](../../README.md) · [MCP docs](../../packages/lan
 - This crate depends on `markers-build`/`markers-site`/`markers-markdown`/
   `markers-graph` — never duplicate pipeline logic here.
 
-## Verification
+## Validation
 
 ```bash
 cargo build -p markers-mcp

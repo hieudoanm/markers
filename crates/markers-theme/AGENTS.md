@@ -17,7 +17,7 @@ Back to the [workspace README](../../README.md) · [Theming docs](../../packages
   properties mirroring `--md-*` tokens — keep the two palettes in sync
   when adding theme colours.
 
-## Verification
+## Validation
 
 ```bash
 cargo build -p markers-theme
