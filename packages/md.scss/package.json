@@ -1,5 +1,5 @@
 {
-  "name": "@hieudoanm.github.io/md.scss",
+  "name": "@markers/md.scss",
   "version": "0.0.1",
   "description": "Markdown CSS",
   "private": true,
@@ -7,13 +7,13 @@
     "markdown",
     "scss"
   ],
-  "homepage": "https://hieudoanm.github.io",
+  "homepage": "https://github.com/hieudoanm/markers",
   "bugs": {
-    "url": "https://github.com/hieudoanm/hieudoanm.github.io/issues"
+    "url": "https://github.com/hieudoanm/markers/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hieudoanm/hieudoanm.github.io.git"
+    "url": "git+https://github.com/hieudoanm/markers.git"
   },
   "license": "MIT",
   "author": {

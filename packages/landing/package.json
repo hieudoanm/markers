@@ -1,5 +1,5 @@
 {
-  "name": "markers-landing",
+  "name": "@markers/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.25.1",
