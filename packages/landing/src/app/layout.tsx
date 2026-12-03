@@ -20,6 +20,8 @@ const NAV_LINKS = [
   { label: 'Downloads', href: '/downloads/' },
 ];
 
+const BASE = process.env.NODE_ENV === 'production' ? '/markers' : '';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/markers/'),
   title: {
@@ -39,6 +41,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/markers' }],
   category: 'software',
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+    ],
+  },
   openGraph: {
     siteName: 'markers',
     type: 'website',
