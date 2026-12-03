@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 const GITHUB = 'https://github.com/hieudoanm/markers';
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/markers/logo.png' : '/logo.png';
+  process.env.NODE_ENV === 'production' ? '/markers/logo.svg' : '/logo.png';
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'vs docsify', href: '#compare' },
