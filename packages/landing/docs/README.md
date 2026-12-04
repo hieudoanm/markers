@@ -57,6 +57,8 @@ site.
   outputs.
 - **[Wikipedia](content/wiki.md)** — `markers wiki convert` /
   `markers wiki info`.
+- **[Editor extensions](project/extensions.md)** — VS Code, Zed and JetBrains
+  integrations.
 - **[MCP server](project/mcp.md)** — client setup and the five `markers_*`
   tools.
 - **[Scripts](project/scripts.md)** — installers and the `examples.sh` crawler.

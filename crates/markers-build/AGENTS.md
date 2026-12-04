@@ -14,7 +14,7 @@ Back to the [workspace README](../../README.md) · [Architecture](../../packages
   don't scatter `fs::write` calls.
 - Depends only on `markers-*` crates — no new external deps without need.
 
-## Verification
+## Validation
 
 ```bash
 cargo build -p markers-build

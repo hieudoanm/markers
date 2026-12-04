@@ -76,7 +76,7 @@ const TK: Record<TokKind, string> = {
   str: 'text-green-300',
   key: 'text-violet-300',
   url: 'text-cyan-300',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400',
 };
@@ -210,25 +210,25 @@ const LandingPage = (): JSX.Element => (
       />
 
       {/* comparison */}
-      <section id="compare" className="bg-gray-50 py-20">
+      <section id="compare" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="m-0 mb-2 text-2xl leading-tight font-bold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
+            <h2 className="text-base-content m-0 mb-2 text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-4xl">
               markers vs docsify.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               Same Markdown-in, docs-out idea — opposite rendering model.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-gray-200">
+          <div className="border-base-300 overflow-x-auto rounded-2xl border">
             <table className="w-full border-collapse text-sm [&_tbody_tr:last-child>td]:border-b-0">
               <thead>
                 <tr>
-                  <th className="w-44 border-b border-gray-200 bg-gray-50 px-5 py-3.5 text-left align-bottom font-semibold" />
-                  <th className="border-b border-l border-gray-200 bg-gray-50 px-5 py-3.5 text-left align-bottom font-semibold">
+                  <th className="border-base-300 bg-base-200 w-44 border-b px-5 py-3.5 text-left align-bottom font-semibold" />
+                  <th className="border-base-300 bg-base-200 border-b border-l px-5 py-3.5 text-left align-bottom font-semibold">
                     docsify
                   </th>
-                  <th className="bg-primary/10 border-b border-l border-gray-200 px-5 py-3.5 text-left align-bottom">
+                  <th className="bg-primary/10 border-base-300 border-b border-l px-5 py-3.5 text-left align-bottom">
                     <span className="text-primary flex items-center gap-2 font-bold">
                       markers
                       <span className="badge badge-primary uppercase">
@@ -241,13 +241,13 @@ const LandingPage = (): JSX.Element => (
               <tbody>
                 {COMPARISON.map((row) => (
                   <tr key={row.feature} className="group">
-                    <td className="border-b border-gray-200 px-5 py-3.5 align-top font-medium text-gray-500">
+                    <td className="border-base-300 text-base-content/60 border-b px-5 py-3.5 align-top font-medium">
                       {row.feature}
                     </td>
-                    <td className="border-b border-l border-gray-200 px-5 py-3.5 align-top text-gray-500">
+                    <td className="border-base-300 text-base-content/60 border-b border-l px-5 py-3.5 align-top">
                       {row.docsify}
                     </td>
-                    <td className="bg-primary/5 group-hover:bg-primary/10 border-b border-l border-gray-200 px-5 py-3.5 align-top font-medium text-gray-900">
+                    <td className="bg-primary/5 group-hover:bg-primary/10 border-base-300 text-base-content border-b border-l px-5 py-3.5 align-top font-medium">
                       {row.markers}
                     </td>
                   </tr>
@@ -262,13 +262,13 @@ const LandingPage = (): JSX.Element => (
       <section id="quickstart" className="py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="m-0 mb-2 text-2xl leading-tight font-bold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
+            <h2 className="text-base-content m-0 mb-2 text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-4xl">
               Up and running in under a minute.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               Install the binary, point it at a Markdown folder, serve the
               result — or scaffold a landing page with{' '}
-              <code className="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 font-mono text-sm">
+              <code className="border-base-300 bg-base-200 rounded border px-1.5 py-0.5 font-mono text-sm">
                 markers landing new
               </code>
               .
@@ -333,13 +333,13 @@ const LandingPage = (): JSX.Element => (
               ]}
             />
           </div>
-          <p className="mt-8 text-center text-sm text-gray-500">
+          <p className="text-base-content/60 mt-8 text-center text-sm">
             Or generate a landing page:{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1.5 py-0.5 font-mono text-sm">
               markers landing new --type product
             </code>{' '}
             →{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1.5 py-0.5 font-mono text-sm">
               markers landing build -o public/
             </code>
             . Full walkthrough in{' '}
@@ -356,7 +356,7 @@ const LandingPage = (): JSX.Element => (
         description={
           <>
             One binary, one{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               markers build
             </code>
             , one static folder — ready for GitHub Pages, any CDN, or a plain

@@ -1,0 +1,20 @@
+id = "markers"
+name = "markers"
+description = "Markdown tools for markers sites: table of contents, lint and render"
+version = "0.0.1"
+schema_version = 1
+authors = ["Hieu Doan <hieu.doan.professional@gmail.com>"]
+repository = "https://github.com/hieudoanm/markers"
+license = "MIT"
+
+[slash_commands.markers-toc]
+description = "Build a table of contents for a Markdown file: /markers-toc <file.md>"
+requires_argument = true
+
+[slash_commands.markers-lint]
+description = "Lint a Markdown file with markers rules: /markers-lint <file.md>"
+requires_argument = true
+
+[slash_commands.markers-render]
+description = "Render a Markdown file to HTML: /markers-render <file.md>"
+requires_argument = true

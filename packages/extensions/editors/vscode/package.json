@@ -1,0 +1,211 @@
+{
+  "name": "markers-vscode",
+  "displayName": "markers",
+  "description": "Markdown preview, table of contents, linting, word count and editing tools powered by markers — plus site build/serve/graph commands",
+  "icon": "icons/icon.png",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "hieudoanm",
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hieudoanm/markers.git"
+  },
+  "homepage": "https://github.com/hieudoanm/markers",
+  "bugs": {
+    "url": "https://github.com/hieudoanm/markers/issues"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "markdown",
+    "markers",
+    "preview",
+    "lint",
+    "static-site"
+  ],
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "26.14.0",
+    "vscode": "1.149.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markers.preview",
+        "title": "Preview Markdown",
+        "category": "markers"
+      },
+      {
+        "command": "markers.refreshPreview",
+        "title": "Refresh Preview",
+        "category": "markers"
+      },
+      {
+        "command": "markers.insertToc",
+        "title": "Insert/Update Table of Contents",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleBold",
+        "title": "Toggle Bold",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleItalic",
+        "title": "Toggle Italic",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleStrikethrough",
+        "title": "Toggle Strikethrough",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleInlineCode",
+        "title": "Toggle Inline Code",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleHeading",
+        "title": "Toggle Heading",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleBulletList",
+        "title": "Toggle Bullet List",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleOrderedList",
+        "title": "Toggle Ordered List",
+        "category": "markers"
+      },
+      {
+        "command": "markers.toggleTaskList",
+        "title": "Toggle Task List",
+        "category": "markers"
+      },
+      {
+        "command": "markers.buildSite",
+        "title": "Build Site",
+        "category": "markers"
+      },
+      {
+        "command": "markers.buildGraph",
+        "title": "Build Link Graph",
+        "category": "markers"
+      },
+      {
+        "command": "markers.serveSite",
+        "title": "Serve Site",
+        "category": "markers"
+      },
+      {
+        "command": "markers.wordCountDetails",
+        "title": "Word Count Details",
+        "category": "markers"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markers.preview",
+        "key": "ctrl+shift+v",
+        "mac": "ctrl+shift+v",
+        "when": "editorLangId == markdown"
+      },
+      {
+        "command": "markers.toggleBold",
+        "key": "ctrl+b",
+        "mac": "ctrl+b",
+        "when": "editorLangId == markdown && textInputFocus"
+      },
+      {
+        "command": "markers.toggleItalic",
+        "key": "ctrl+i",
+        "mac": "ctrl+i",
+        "when": "editorLangId == markdown && textInputFocus"
+      },
+      {
+        "command": "markers.toggleStrikethrough",
+        "key": "ctrl+shift+x",
+        "mac": "ctrl+shift+x",
+        "when": "editorLangId == markdown && textInputFocus"
+      },
+      {
+        "command": "markers.toggleInlineCode",
+        "key": "ctrl+shift+`",
+        "when": "editorLangId == markdown && textInputFocus"
+      }
+    ],
+    "configuration": {
+      "title": "markers",
+      "properties": {
+        "markers.lint.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show markers lint diagnostics in Markdown files"
+        },
+        "markers.cliPath": {
+          "type": "string",
+          "default": "markers",
+          "description": "Path to the markers CLI used by the site commands"
+        },
+        "markers.contentDir": {
+          "type": "string",
+          "default": "docs",
+          "description": "Content directory passed to markers build/graph/serve"
+        },
+        "markers.outputDir": {
+          "type": "string",
+          "default": "dist",
+          "description": "Output directory passed to markers build/serve (-o)"
+        },
+        "markers.servePort": {
+          "type": "number",
+          "default": 8080,
+          "description": "Port for markers serve"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:wasm": "pnpm --filter @markers/wasm run build:wasm",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --cache --write .",
+    "format:check": "prettier --cache --check .",
+    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/extension-vscode-markers.vsix",
+    "clean": "rimraf dist build"
+  },
+  "dependencies": {
+    "@markers/wasm": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "@types/vscode": "1.146.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "rimraf": "6.1.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

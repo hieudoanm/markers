@@ -198,14 +198,14 @@ The full docs live in [`packages/landing/docs/`](packages/landing/docs/) and are
   [Commands](packages/landing/docs/guide/commands.md) · [Configuration](packages/landing/docs/guide/configuration.md)
 - [Markdown](packages/landing/docs/content/markdown.md) · [Theming](packages/landing/docs/content/theming.md) ·
   [Graph](packages/landing/docs/content/graph.md) · [Wikipedia](packages/landing/docs/content/wiki.md)
-- [MCP server](packages/landing/docs/project/mcp.md) · [Scripts](packages/landing/docs/project/scripts.md) ·
+- [Editor extensions](packages/landing/docs/project/extensions.md) · [MCP server](packages/landing/docs/project/mcp.md) · [Scripts](packages/landing/docs/project/scripts.md) ·
   [Deploy](packages/landing/docs/project/deploy.md) · [Architecture](packages/landing/docs/project/architecture.md)
 
 ## Theming
 
 Markdown typography and its palettes come from
-[`md.css`](https://github.com/hieudoanm/markers/tree/main/packages/md.scss) —
-the Sass module migrated into this repo at `packages/md.scss` (light default,
+[`md.css`](https://github.com/hieudoanm/markers/tree/main/packages/styles/md.scss) —
+the Sass module migrated into this repo at `packages/styles/md.scss` (light default,
 `md-dark`, plus six colour themes), with the compiled stylesheet embedded in
 the binary.
 The site chrome has its own light/dark tokens. The theme toggle persists in
@@ -242,7 +242,7 @@ cargo fmt              # formatting
 
 ## Layout
 
-A Cargo workspace: two binaries plus six library crates.
+A Cargo workspace: two binaries plus nine library crates.
 
 ```text
 crates/
@@ -254,9 +254,18 @@ crates/
 ├── markers-markdown/   # Markdown → HTML: outlines, alerts, link rewriting
 ├── markers-theme/      # embedded md.css + site chrome + page template
 ├── markers-graph/      # page-link graph extraction and rendering
-└── markers-wiki/       # Wikipedia → Markdown: REST client, extractor,
-                       #   converter, normalizer
+├── markers-wiki/       # Wikipedia → Markdown: REST client, extractor,
+│                      #   converter, normalizer
+├── markers-grobid/     # academic PDF corpus → TEI/Markdown pipeline
+├── markers-landing/    # OG image / landing asset generation
+└── markers-wasm/       # WebAssembly bindings (@markers/wasm) for the editor extensions
 ```
+
+Editor extensions live under `packages/extensions/editors/` — VS Code
+(`markers-vscode`, powered by `@markers/wasm`), Zed (`markers-zed`) and a
+JetBrains plugin (`markers-jetbrains`, wraps the `markers` CLI). Prebuilt
+artifacts ship with every release; see
+[Editor extensions](packages/landing/docs/project/extensions.md).
 
 The root `Cargo.toml` is a virtual workspace; `markers-cli` ships the
 `markers` binary and `markers-mcp` the `markers-mcp` binary, both via
@@ -283,14 +292,17 @@ client at the binary to let it build sites and inspect content:
 Tools: `markers_build` (build a site), `markers_list_pages`,
 `markers_render_markdown`, `markers_site_graph`, `markers_site_config`.
 
+`markers-mcp --http 127.0.0.1:8080` also accepts `--http <addr>` (and
+`--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve the
+same MCP surface over streamable HTTP at `http://<addr>/mcp` — the transport
+used by ChatGPT connectors and remote Claude clients. When a token is
+configured, every request must carry `Authorization: Bearer <token>`.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the contribution workflow and
+conventions.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-### Streamable HTTP
-
-`markers-mcp --http 127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
-`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
-streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
-connectors and remote Claude clients. When a token is configured, every
-request must carry `Authorization: Bearer <token>`.

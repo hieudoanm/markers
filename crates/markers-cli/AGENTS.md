@@ -13,7 +13,7 @@ Back to the [workspace README](../../README.md) · [docs](../../packages/landing
 - `serve.rs` must stay `basePath`-aware: strip the configured prefix before
   resolving files, and redirect `/dir` → `/dir/` for clean URLs.
 
-## Verification
+## Validation
 
 ```bash
 cargo build -p markers-cli        # produces target/{debug,release}/markers

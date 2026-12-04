@@ -5,18 +5,23 @@ import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 import './globals.css';
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('markers-theme');if(!t){t='markers-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+
 const inter = Inter({ subsets: ['latin'] });
 
 const GITHUB = 'https://github.com/hieudoanm/markers';
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/markers/logo.png' : '/logo.png';
+  process.env.NODE_ENV === 'production' ? '/markers/logo.svg' : '/logo.png';
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'vs docsify', href: '#compare' },
   { label: 'Quickstart', href: '#quickstart' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Editors', href: '/editors/' },
   { label: 'Downloads', href: '/downloads/' },
 ];
+
+const BASE = process.env.NODE_ENV === 'production' ? '/markers' : '';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/markers/'),
@@ -37,6 +42,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/markers' }],
   category: 'software',
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+    ],
+  },
   openGraph: {
     siteName: 'markers',
     type: 'website',
@@ -79,9 +90,11 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="markers"
+    data-theme="markers-dark"
+    suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
     <body className="bg-base-100 text-base-content m-0 leading-relaxed">
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

@@ -21,12 +21,12 @@ describe('downloads page', () => {
 
   it('renders the expected sections', () => {
     expect(html).toContain('CLI</h2>');
+    expect(html).toContain('Editor Extensions</h2>');
   });
 
   it('hides sections that have no assets', () => {
     expect(html).not.toContain('Models</h2>');
     expect(html).not.toContain('Desktop</h2>');
-    expect(html).not.toContain('Editor Extensions</h2>');
     expect(html).not.toContain('Browser Extensions</h2>');
   });
 
@@ -37,5 +37,8 @@ describe('downloads page', () => {
       `${RELEASES}/cli-markers-x86_64-pc-windows-msvc.exe`
     );
     expect(html).toContain(`${RELEASES}/cli-markers-x86_64-unknown-linux-gnu`);
+    expect(html).toContain(`${RELEASES}/extension-vscode-markers.vsix`);
+    expect(html).toContain(`${RELEASES}/extension-zed-markers.tar.gz`);
+    expect(html).toContain(`${RELEASES}/extension-jetbrains-markers-0.0.1.zip`);
   });
 });

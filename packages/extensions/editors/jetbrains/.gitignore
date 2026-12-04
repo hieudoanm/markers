@@ -1,0 +1,9 @@
+gradle/*
+!gradle/wrapper/
+build/
+out/
+.intellijPlatform/
+*.iml
+.idea/
+.kotlin/
+.gradle/

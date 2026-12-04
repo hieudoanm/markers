@@ -1,34 +1,61 @@
-# AGENTS.md
+# AGENTS.md — markers
+
+`markers` is a static site generator for documentation, inspired by docsify —
+point it at a folder of Markdown and it produces a complete static site:
+clean URLs, file-tree navigation, light/dark themes, and a generated graph
+page. Single Rust binary, no Node.js or runtime dependencies.
+
+## Structure
+
+- `crates/markers-cli` — thin `markers` binary (clap)
+- `crates/markers-build` — build pipeline (`build(content_dir, output_dir)`)
+- `crates/markers-markdown` — one-pass Markdown → HTML + outline + edges
+- `crates/markers-site` — zero-dep foundation: frontmatter, URL mapping,
+  link resolver, HTML escaping
+- `crates/markers-theme` — self-contained theme assets (`include_str!`)
+- `crates/markers-graph` — page-link graph + dependency-free canvas viewer
+- `crates/markers-wiki` — Wikipedia → Markdown converter (`WikiClient`,
+  resumable pipeline)
+- `crates/markers-grobid` — academic PDF corpus → TEI/Markdown pipeline
+- `crates/markers-mcp` — MCP server exposing `markers_*` tools
+- `crates/markers-landing` — OG image / landing asset generation (Rust)
+- `crates/markers-wasm` — `#[wasm_bindgen]` exports over `markers-markdown`
+  (render + lint) for the editor extensions; pnpm package `@markers/wasm`
+- `packages/extensions/editors/{vscode,zed,jetbrains}` — editor extensions:
+  VS Code (`markers-vscode`, preview/TOC/lint/word-count/editing + CLI
+  commands via `@markers/wasm`), Zed (`markers-zed`, slash commands
+  embedding `markers-markdown`), JetBrains (`markers-jetbrains`, Kotlin
+  plugin shelling out to the `markers` CLI)
+- `packages/landing` — Next.js marketing/docs site → GitHub Pages
+- `packages/desktop` — desktop app wrapper
+- `packages/styles/md.scss` — `md.css` stylesheet source (standalone pnpm project;
+  compiled copy embedded in `markers-theme`)
+- `packages/landing/docs/` — per-topic docs (architecture, markdown, mcp,
+  graph, theming, wiki)
+
+## Commands
+
+```bash
+cargo build --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+cargo run -p markers-cli -- build ./docs          # build a site
+cargo run -p markers-cli -- graph docs            # graph.html/.json/.dot
+cargo run -p markers-cli -- --help
+```
 
 ## Conventions
 
-- **Fonts:** Inter (sans) via `next/font` (`--font-inter`) in `packages/landing/src/app/layout.tsx`; mono stack `ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace`. Tokens: `--font-sans` / `--font-mono` (Tailwind v4 `@theme`). Do not add other typefaces.
+- Crates stay lean; `markers-cli` is a thin clap layer — business logic lives
+  in the library crates.
+- Deterministic, offline builds; no network in the site pipeline.
+- URL mapping (`url_for_source`, trailing-slash URLs) is load-bearing — it is
+  the public URL contract for serve/resolver/graph.
+- Per-crate rules live in each `crates/*/AGENTS.md`; docs in
+  `packages/landing/docs/`.
 
-## Footer
+## Validation
 
-The landing footer follows the shared contract via `packages/landing/src/components/Footer.tsx`:
-`© {year} {repo-name}` (lowercase repo name, `new Date().getFullYear()`),
-a one-line tagline/license descriptor, and a right-aligned
-`<nav aria-label="Footer">` with exactly two links — `GitHub` (repo root)
-and `README` (`<repo>#readme`), both `target="_blank" rel="noreferrer"`.
-Reuse the component on every page that shows a footer.
-
-## Features & CTA sections
-
-The landing page composes `Features` and `CTA` components (same directory
-as `Footer`). Features: centered head (h2 + supporting p), responsive
-card grid, card = icon chip + h3 + p. CTA: alt/surface background, centered
-h2 + p, primary action button plus at most one ghost button. Keep copy and
-link targets per-repo; keep the structure shared.
-
-## Styling
-
-Tailwind CSS only. `globals.css` contains just `@import 'tailwindcss';` plus
-official plugins where required (`@tailwindcss/typography` for docs prose,
-DaisyUI in fdr). No `@theme`, `@layer`, `@utility`, or custom selectors — style
-with utilities in `className` — no shared class-string modules.
-Inter comes from `next/font` `className` on `<html>`; smooth scroll uses
-`scroll-smooth motion-reduce:scroll-auto`. Markdown-rendered HTML gets utility
-classes emitted by `lib/docs.ts`, never custom CSS. Inline `style={{}}` is only
-for genuinely dynamic values.
-
+`cargo test --workspace` + clippy `-D warnings` + fmt clean; per-crate checks
+in each crate's `AGENTS.md`.

@@ -41,6 +41,60 @@ jobs:
       - name: Run tests
         run: cargo test --workspace
 
+  # Coverage runs in its own job (mirrors the mars repo pattern) so PRs get
+  # fmt/clippy/test feedback without waiting for the instrumented build.
+  cli-coverage:
+    name: CLI - Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          # Distinct key: this job builds into target/llvm-cov-target/ and
+          # would otherwise evict cli-quality's target/ cache entries.
+          key: cli-coverage
+
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@cargo-llvm-cov
+
+      # Interim gate: workspace line coverage is ~48% today (markers-cli and
+      # markers-mcp are near 0%), so 45 keeps CI green while coverage grows
+      # toward the 80% target used in mars. Raise as tests are added.
+      - name: Rust coverage
+        run: |
+          run_coverage() {
+            cargo llvm-cov \
+              --workspace --tests \
+              --lcov --output-path lcov.info \
+              --fail-under-lines 45
+          }
+          # A killed test child can leave a truncated profraw that fails
+          # llvm-profdata merge — clean first and retry once on failure.
+          cargo llvm-cov clean
+          run_coverage || {
+            echo '::warning::coverage run failed; cleaning profraw and retrying once'
+            cargo llvm-cov clean
+            run_coverage
+          }
+          cargo llvm-cov report
+          cargo llvm-cov report --html --output-dir coverage/html
+
+      - name: Upload Rust coverage report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-coverage-rust
+          path: |
+            lcov.info
+            coverage/html/
+          if-no-files-found: warn
+
   cli-build:
     name: CLI - Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -87,10 +141,125 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  extension-vscode:
+    name: Extension - VS Code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.26.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build markers-wasm bindings
+        run: pnpm --filter @markers/wasm run build:wasm
+
+      - name: Package vsix
+        run: pnpm --filter markers-vscode package
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-vscode-markers
+          path: packages/extensions/editors/vscode/build/*.vsix
+          if-no-files-found: error
+          retention-days: 7
+
+  extension-zed:
+    name: Extension - Zed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Package extension
+        run: make -C packages/extensions/editors/zed package
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-zed-markers
+          path: packages/extensions/editors/zed/download/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  extension-jetbrains:
+    name: Extension - JetBrains
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25.0.5+100000002.0.LTS'
+
+      - name: Cache Gradle
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*', 'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-gradle-
+
+      - name: Build plugin
+        working-directory: packages/extensions/editors/jetbrains
+        run: ./gradlew buildPlugin test koverVerify --no-daemon --console=plain
+
+      - name: Rename plugin for release
+        run: |
+          shopt -s nullglob
+          cd packages/extensions/editors/jetbrains/build/distributions
+          for f in markers-jetbrains-*.zip; do
+            mv "$f" "extension-jetbrains-markers-${f#markers-jetbrains-}"
+          done
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-jetbrains-markers
+          path: packages/extensions/editors/jetbrains/build/distributions/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
   release:
     name: Release
     needs:
       - cli-build
+      - extension-vscode
+      - extension-zed
+      - extension-jetbrains
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -103,7 +272,7 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           path: dist
-          pattern: cli-markers-*
+          pattern: '*markers*'
           merge-multiple: true
 
       - name: Delete existing latest release
@@ -133,10 +302,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6.1.1
         with:
-          version: 12.23.0
+          version: 12.26.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm

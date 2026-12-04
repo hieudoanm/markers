@@ -10,13 +10,13 @@ Back to the [workspace README](../../README.md) · [Markdown docs](../../package
 - Link rewriting goes through `markers_site::resolve::Resolver` — never
   string-replace URLs; resolution must match `url_for_source` semantics.
 - Alert markup must stay `.markdown-alert`-compatible with `md.css`
-  (`packages/md.scss`); check `src/core/_alerts.scss` before changing the
+  (`packages/styles/md.scss`); check `src/core/_alerts.scss` before changing the
   emitted classes.
 - Heading ids: auto-slug + `{#custom-id}` — keep ids stable, they're public
   anchor links.
 - Only dependency is `pulldown-cmark` — resist adding markdown libraries.
 
-## Verification
+## Validation
 
 ```bash
 cargo test -p markers-markdown
