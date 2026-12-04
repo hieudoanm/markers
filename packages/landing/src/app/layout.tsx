@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { label: 'vs docsify', href: '#compare' },
   { label: 'Quickstart', href: '#quickstart' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Editors', href: '/editors/' },
   { label: 'Downloads', href: '/downloads/' },
 ];
 
