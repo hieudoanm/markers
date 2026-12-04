@@ -28,7 +28,7 @@ page. Single Rust binary, no Node.js or runtime dependencies.
   plugin shelling out to the `markers` CLI)
 - `packages/landing` — Next.js marketing/docs site → GitHub Pages
 - `packages/desktop` — desktop app wrapper
-- `packages/md.scss` — `md.css` stylesheet source (standalone pnpm project;
+- `packages/styles/md.scss` — `md.css` stylesheet source (standalone pnpm project;
   compiled copy embedded in `markers-theme`)
 - `packages/landing/docs/` — per-topic docs (architecture, markdown, mcp,
   graph, theming, wiki)

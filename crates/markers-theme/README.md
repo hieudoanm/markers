@@ -27,5 +27,5 @@ pub fn escape(text: &str) -> String
 ## Assets
 
 `assets/` is embedded via `include_str!` — no runtime file lookups. `md.css`
-is a **compiled copy** of `packages/md.scss` (`pnpm run build` there, then
+is a **compiled copy** of `packages/styles/md.scss` (`pnpm run build` there, then
 copy `dist/md.css` → `crates/markers-theme/assets/md.css`).

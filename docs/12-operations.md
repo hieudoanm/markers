@@ -8,7 +8,7 @@ for details.
   migration care.
 - **Offline invariant:** the site pipeline must never add network calls;
   keep builds deterministic.
-- **Theme assets:** `md.css` source is `packages/md.scss`; the compiled
+- **Theme assets:** `md.css` source is `packages/styles/md.scss`; the compiled
   copy is embedded in `markers-theme` — recompile when styles change.
 - **Crate discipline:** `markers-cli` stays thin; new logic goes in the
   library crates; keep files ≲200 lines.
@@ -34,7 +34,7 @@ cargo run -p markers-cli -- graph docs     # graph artifacts
 - Deterministic, offline site builds — no network in the pipeline.
 - `url_for_source`/trailing-slash URL mapping is load-bearing.
 - Keep files ≲200 lines; per-crate rules in `crates/*/AGENTS.md`.
-- `packages/md.scss` → compiled `md.css` embedded in `markers-theme`.
+- `packages/styles/md.scss` → compiled `md.css` embedded in `markers-theme`.
 
 ## Releases & deploys
 
@@ -46,5 +46,5 @@ CI builds release binaries and deploys `packages/landing` to GitHub Pages
 - Broken links/URLs: check `url_for_source` mapping and the link
   resolver in `markers-site`.
 - Missing styles: verify the compiled `md.css` inside `markers-theme`
-  matches `packages/md.scss`.
+  matches `packages/styles/md.scss`.
 - Graph issues: inspect `graph.json` nodes/edges from `markers graph`.

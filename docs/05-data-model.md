@@ -8,6 +8,6 @@
 - **Graph artifacts** — `graph.html` (canvas viewer), `graph.json`
   (nodes/edges), `graph.dot`.
 - **Site output** — static HTML/CSS/JS tree; theme assets embedded from
-  `markers-theme` (`md.css` compiled from `packages/md.scss`).
+  `markers-theme` (`md.css` compiled from `packages/styles/md.scss`).
 - **Pipeline state** — `markers-wiki`/`markers-grobid` keep resumable
   progress state over their corpora.

@@ -12,5 +12,5 @@
 | MCP       | `markers-mcp` — stdio JSON-RPC                         |
 | Landing   | Next.js static export → GitHub Pages                   |
 | Desktop   | `packages/desktop` wrapper                             |
-| Styles    | `packages/md.scss` → `md.css`                          |
+| Styles    | `packages/styles/md.scss` → `md.css`                   |
 | CI        | GitHub Actions: cargo checks, release, Pages           |

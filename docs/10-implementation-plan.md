@@ -8,7 +8,7 @@ Delivered phases:
 4. **CLI/MCP** — `markers-cli`, `markers-mcp` tools.
 5. **Ingestion** — `markers-wiki`, `markers-grobid` pipelines.
 6. **Web** — `packages/landing` docs site, `packages/desktop`,
-   `markers-landing` OG assets, `packages/md.scss`.
+   `markers-landing` OG assets, `packages/styles/md.scss`.
 
 Future candidates: richer frontmatter fields, plugin/theme system,
 search indexing.

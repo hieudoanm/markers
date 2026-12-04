@@ -66,14 +66,14 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                  | Purpose                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| `crates/markers-cli`     | Thin `markers` binary (clap)                                                     |
-| `crates/markers-*`       | Library crates (build, markdown, site, theme, graph, wiki, grobid, mcp, landing) |
-| `packages/landing`       | Next.js marketing/docs site → GitHub Pages                                       |
-| `packages/desktop`       | Desktop app wrapper                                                              |
-| `packages/md.scss`       | `md.css` source embedded in theme                                                |
-| `packages/landing/docs/` | Per-topic engineering docs                                                       |
+| Surface                   | Purpose                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------- |
+| `crates/markers-cli`      | Thin `markers` binary (clap)                                                     |
+| `crates/markers-*`        | Library crates (build, markdown, site, theme, graph, wiki, grobid, mcp, landing) |
+| `packages/landing`        | Next.js marketing/docs site → GitHub Pages                                       |
+| `packages/desktop`        | Desktop app wrapper                                                              |
+| `packages/styles/md.scss` | `md.css` source embedded in theme                                                |
+| `packages/landing/docs/`  | Per-topic engineering docs                                                       |
 
 ## 7. Technical architecture
 
