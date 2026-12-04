@@ -2,6 +2,12 @@
 /* eslint-disable */
 
 /**
+ * Formats a Markdown document, returning the formatted text. Frontmatter
+ * is preserved verbatim — unlike render/lint this does not strip it.
+ */
+export function format_markdown(text: string): string;
+
+/**
  * Lints a Markdown document, returning a JSON array of issues. Frontmatter
  * is stripped first so `---` fences never trigger rules.
  */
@@ -21,6 +27,7 @@ export type InitInput =
 
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
+  readonly format_markdown: (a: number, b: number) => [number, number];
   readonly lint_markdown: (
     a: number,
     b: number

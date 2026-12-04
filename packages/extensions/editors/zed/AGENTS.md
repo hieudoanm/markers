@@ -2,7 +2,7 @@
 
 Zed extension for markers: a Rust crate compiled to `wasm32-wasip2` that
 embeds `markers-markdown` + `markers-site` (path dependencies) and exposes
-assistant slash commands. Unlike `vectors-zed` there is no CLI subprocess —
+assistant slash commands (toc/lint/render/format). Unlike `vectors-zed` there is no CLI subprocess —
 rendering and linting run in-process.
 
 ## Layout
@@ -11,7 +11,7 @@ rendering and linting run in-process.
 | ---------------- | ---------------------------------------------------------------------------- |
 | `extension.toml` | Zed manifest: id, metadata, `[slash_commands.*]`                             |
 | `Cargo.toml`     | cdylib crate; deps `zed_extension_api` + `markers-markdown` + `markers-site` |
-| `src/lib.rs`     | `Extension` impl: read file → frontmatter split → toc/lint/render            |
+| `src/lib.rs`     | `Extension` impl: read file → frontmatter split → toc/lint/render/format     |
 | `Makefile`       | `build` / `package` / `lint` / `format` / `clean`                            |
 | `download/`      | `extension-zed-markers.tar.gz` release artifact (gitignored)                 |
 

@@ -39,6 +39,8 @@
                     text="Serve Site" description="Build then serve the site locally"/>
             <action id="markers.InitSite" class="com.markers.idea.actions.InitSiteAction"
                     text="Init markers Site" description="Scaffold a starter markers project"/>
+            <action id="markers.FormatMarkdown" class="com.markers.idea.actions.FormatMarkdownAction"
+                    text="Format Markdown" description="Format the current Markdown file with markers format"/>
         </group>
     </actions>
 </idea-plugin>

@@ -3,7 +3,7 @@
 //! frontmatter is split off here so callers never deal with it — and return
 //! JSON strings, matching the `markers-mcp` result convention.
 
-use markers_markdown::{lint, render};
+use markers_markdown::{format, lint, render};
 use markers_site::frontmatter;
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
@@ -73,10 +73,13 @@ pub fn render_markdown(source: &str, text: &str) -> Result<String, JsError> {
 #[wasm_bindgen]
 pub fn lint_markdown(text: &str) -> Result<String, JsError> {
     let (_, body) = split(text)?;
+    // `body` is a subslice of `text`; count the newlines before it so issue
+    // line numbers map back onto the original document.
+    let line_offset = text[..text.len() - body.len()].matches('\n').count();
     let issues: Vec<LintIssueOut> = lint::lint(body)
         .into_iter()
         .map(|i| LintIssueOut {
-            line: i.line,
+            line: i.line + line_offset,
             column: i.column,
             rule: i.rule.to_string(),
             message: i.message,
@@ -84,4 +87,42 @@ pub fn lint_markdown(text: &str) -> Result<String, JsError> {
         })
         .collect();
     serde_json::to_string(&issues).map_err(|e| JsError::new(&e.to_string()))
+}
+
+/// Formats a Markdown document, returning the formatted text. Frontmatter
+/// is preserved verbatim — unlike render/lint this does not strip it.
+#[wasm_bindgen]
+pub fn format_markdown(text: &str) -> String {
+    format::format(text)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lint_lines_account_for_frontmatter() {
+        // Three lines of frontmatter + one blank line precede the body, so a
+        // body-relative line 1 issue must report document line 5.
+        let text = "---\ntitle: x\n---\n\n#NoSpace\n";
+        let out = lint_markdown(text).unwrap();
+        let issues: Vec<serde_json::Value> = serde_json::from_str(&out).unwrap();
+        assert!(!issues.is_empty());
+        for issue in &issues {
+            let line = issue["line"].as_u64().unwrap();
+            assert!(
+                line >= 5,
+                "issue line {line} should be >= 5, got {issues:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn lint_without_frontmatter_unchanged() {
+        let text = "#NoSpace\n";
+        let out = lint_markdown(text).unwrap();
+        let issues: Vec<serde_json::Value> = serde_json::from_str(&out).unwrap();
+        assert!(!issues.is_empty());
+        assert_eq!(issues[0]["line"], 1);
+    }
 }

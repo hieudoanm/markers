@@ -1,6 +1,6 @@
 # AGENTS.md — packages/extensions/editors/jetbrains
 
-JetBrains (IntelliJ Platform) plugin: **markers → Build/Graph/Serve/Init**.
+JetBrains (IntelliJ Platform) plugin: **markers → Build/Graph/Serve/Init/Format**.
 Kotlin, shells out to the `markers` CLI — modeled on
 `api/packages/extensions/editors/jetbrains`.
 

@@ -10,8 +10,9 @@
 //   /markers-toc <file.md>      nested TOC from the rendered outline
 //   /markers-lint <file.md>     markers lint rules as a list
 //   /markers-render <file.md>   rendered HTML
+//   /markers-format <file.md>   formatted Markdown (frontmatter preserved)
 
-use markers_markdown::{lint, render};
+use markers_markdown::{format, lint, render};
 use markers_site::frontmatter;
 use zed_extension_api::{self as zed};
 
@@ -42,13 +43,20 @@ impl zed::Extension for MarkersExtension {
             .read_text_file(&abs)
             .map_err(|e| format!("cannot read {rel}: {e}"))?;
 
-        let (fm, body) = frontmatter::split(&text).map_err(|e| e.to_string())?;
-        let fm_title = fm.and_then(|f| f.title);
         match command.name.as_str() {
-            "markers-toc" => toc(&rel, body),
-            "markers-lint" => lint_cmd(body),
-            "markers-render" => render_cmd(&rel, body, fm_title),
-            other => Err(format!("unknown command: {other}")),
+            // Format needs the raw text — frontmatter is preserved, not
+            // stripped like the other commands.
+            "markers-format" => Ok(text_output(format::format(&text))),
+            _ => {
+                let (fm, body) = frontmatter::split(&text).map_err(|e| e.to_string())?;
+                let fm_title = fm.and_then(|f| f.title);
+                match command.name.as_str() {
+                    "markers-toc" => toc(&rel, body),
+                    "markers-lint" => lint_cmd(body),
+                    "markers-render" => render_cmd(&rel, body, fm_title),
+                    other => Err(format!("unknown command: {other}")),
+                }
+            }
         }
     }
 }

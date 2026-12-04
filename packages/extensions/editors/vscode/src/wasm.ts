@@ -3,7 +3,12 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { initSync, lint_markdown, render_markdown } from '@markers/wasm';
+import {
+  format_markdown,
+  initSync,
+  lint_markdown,
+  render_markdown,
+} from '@markers/wasm';
 
 export interface OutlineEntry {
   level: number;
@@ -47,4 +52,10 @@ export const render = (source: string, text: string): RenderResult => {
 export const lint = (text: string): LintIssue[] => {
   ensureWasm();
   return JSON.parse(lint_markdown(text)) as LintIssue[];
+};
+
+/** Formats a Markdown document (frontmatter preserved). */
+export const formatMarkdown = (text: string): string => {
+  ensureWasm();
+  return format_markdown(text);
 };

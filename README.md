@@ -106,6 +106,7 @@ cargo build --release && cp target/release/markers ~/.local/bin/
 | `markers build [content]`    | Build the site into `./dist`                                  |
 | `markers serve [content]`    | Build, then serve on localhost                                |
 | `markers graph [content]`    | Write the link graph standalone (`graph.html`/`.json`/`.dot`) |
+| `markers format <file>`      | Format a Markdown file (`-` = stdin → stdout)                 |
 | `markers wiki convert <url>` | Convert a Wikipedia article to Markdown                       |
 | `markers wiki info <url>`    | Show article metadata                                         |
 | `markers landing …`          | Build a single-file landing page from `landing.yaml`          |

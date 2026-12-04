@@ -1299,6 +1299,7 @@ dependencies = [
  "markers-graph",
  "markers-grobid",
  "markers-landing",
+ "markers-markdown",
  "markers-site",
  "markers-wiki",
  "serde_json",

@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
+export const format_markdown: (a: number, b: number) => [number, number];
 export const lint_markdown: (
   a: number,
   b: number

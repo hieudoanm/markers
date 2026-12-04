@@ -18,3 +18,7 @@ requires_argument = true
 [slash_commands.markers-render]
 description = "Render a Markdown file to HTML: /markers-render <file.md>"
 requires_argument = true
+
+[slash_commands.markers-format]
+description = "Format a Markdown file with markers rules: /markers-format <file.md>"
+requires_argument = true

@@ -36,6 +36,11 @@ class MarkersCliTest {
     }
 
     @Test
+    fun `formatArgs builds the markers format stdin command line`() {
+        assertEquals(listOf("format", "-"), MarkersCli.formatArgs())
+    }
+
+    @Test
     fun `resolvePath joins relative dirs to the project base`() {
         val resolved = MarkersCli.resolvePath("/project", "docs")
         assertEquals(File("/project", "docs").absolutePath, resolved)

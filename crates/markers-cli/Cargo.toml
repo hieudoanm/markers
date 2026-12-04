@@ -15,6 +15,7 @@ markers-build = { path = "../markers-build" }
 markers-graph = { path = "../markers-graph" }
 markers-grobid = { path = "../markers-grobid" }
 markers-landing = { path = "../markers-landing" }
+markers-markdown = { path = "../markers-markdown" }
 markers-site = { path = "../markers-site" }
 markers-wiki = { path = "../markers-wiki" }
 serde_json = "=1.0.154"

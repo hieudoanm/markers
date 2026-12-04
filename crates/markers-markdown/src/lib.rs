@@ -11,6 +11,7 @@ use pulldown_cmark::{BlockQuoteKind, CowStr, Event, HeadingLevel, Options, Parse
 
 use markers_site::resolve::{Resolution, Resolver};
 
+pub mod format;
 pub mod lint;
 
 /// One entry in a page's table of contents.

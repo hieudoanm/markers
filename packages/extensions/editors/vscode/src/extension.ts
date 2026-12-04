@@ -4,6 +4,7 @@
 
 import * as vscode from 'vscode';
 import { registerEditCommands } from './edit';
+import { registerFormat } from './format';
 import { registerLint } from './lint';
 import { registerSiteCommands } from './cli';
 import { refreshAll, scheduleRefresh, showPreview } from './preview';
@@ -15,6 +16,7 @@ const isMarkdown = (doc: vscode.TextDocument): boolean =>
 
 export const activate = (context: vscode.ExtensionContext): void => {
   registerEditCommands(context);
+  registerFormat(context);
   registerLint(context);
   registerSiteCommands(context);
   registerWordCount(context);

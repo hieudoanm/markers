@@ -18,6 +18,8 @@ extension.
   inserted after frontmatter inside `<!-- markers:toc -->` markers
 - `src/edit.ts` — selection/line toggles (bold, italic, strikethrough, inline
   code, heading cycle, bullet/ordered/task lists)
+- `src/format.ts` — `DocumentFormattingEditProvider` + `onWillSaveTextDocument`
+  auto-format, gated by `markers.formatOnSave` (both via `format_markdown`)
 - `src/lint.ts` — `markers-wasm` lint → `DiagnosticCollection` (`MD###` codes),
   gated by `markers.lint.enabled`
 - `src/words.ts` — status-bar word count (code spans/blocks excluded)

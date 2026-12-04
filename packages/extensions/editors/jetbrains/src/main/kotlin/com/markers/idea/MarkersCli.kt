@@ -23,6 +23,9 @@ object MarkersCli {
     /** `markers init <dir>` — scaffold a starter project. */
     fun initArgs(dir: String): List<String> = listOf("init", dir)
 
+    /** `markers format -` — reads stdin, writes formatted Markdown to stdout. */
+    fun formatArgs(): List<String> = listOf("format", "-")
+
     /** Resolves a configured dir against the project base path; absolute
      * configured paths pass through unchanged. */
     fun resolvePath(projectBase: String?, configured: String): String {

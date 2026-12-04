@@ -77,6 +77,11 @@ enum Command {
         #[command(flatten)]
         args: grobid::GrobidArgs,
     },
+    /// Format a Markdown file in place (`-` reads stdin, writes stdout).
+    Format {
+        /// File to format, or `-` for stdin → stdout.
+        file: String,
+    },
     /// Build, then serve the site locally.
     Serve {
         /// Content directory (default: ./docs).
@@ -121,6 +126,13 @@ fn main() -> ExitCode {
         Command::Landing { command } => return landing::run(command),
         Command::Wiki { command } => return wiki::run(command),
         Command::Grobid { args } => return grobid::run(args),
+        Command::Format { file } => match format_file(&file) {
+            Ok(()) => return ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("markers: {e}");
+                return ExitCode::FAILURE;
+            }
+        },
         Command::Serve {
             content,
             output,
@@ -137,6 +149,30 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+fn format_file(file: &str) -> Result<(), String> {
+    use std::io::{Read, Write};
+    let input = if file == "-" {
+        let mut buf = String::new();
+        std::io::stdin()
+            .read_to_string(&mut buf)
+            .map_err(|e| format!("read stdin: {e}"))?;
+        buf
+    } else {
+        std::fs::read_to_string(file).map_err(|e| format!("read {file}: {e}"))?
+    };
+    let out = markers_markdown::format::format(&input);
+    if file == "-" {
+        print!("{out}");
+        std::io::stdout()
+            .flush()
+            .map_err(|e| format!("write stdout: {e}"))?;
+    } else {
+        std::fs::write(file, out).map_err(|e| format!("write {file}: {e}"))?;
+        println!("Formatted {file}");
+    }
+    Ok(())
 }
 
 fn run_build(content: &str, output: &str) -> Result<(), String> {

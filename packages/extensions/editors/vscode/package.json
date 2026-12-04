@@ -158,6 +158,11 @@
           "default": true,
           "description": "Show markers lint diagnostics in Markdown files"
         },
+        "markers.formatOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Markdown files with markers on save"
+        },
         "markers.cliPath": {
           "type": "string",
           "default": "markers",

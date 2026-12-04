@@ -4,8 +4,12 @@ import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.command.WriteCommandAction
+import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.vfs.VirtualFile
 import com.markers.idea.MarkersCli
 import com.markers.idea.MarkersSettings
 import java.io.File
@@ -166,6 +170,59 @@ class InitSiteAction : AnAction(
         val base = projectBase(project) ?: return
         runCli(project, MarkersCli.initArgs(base)) { output ->
             notifyInfo(project, output.lineSequence().lastOrNull() ?: "markers init finished")
+        }
+    }
+}
+
+private fun markdownFile(e: AnActionEvent): VirtualFile? {
+    val file = e.getData(CommonDataKeys.VIRTUAL_FILE)
+    return file?.takeIf { it.extension.equals("md", ignoreCase = true) }
+}
+
+/** `markers format -` on the current Markdown document — stdin → stdout,
+ * the formatted text replaces the document in a write action. */
+class FormatMarkdownAction : AnAction(
+    "Format Markdown",
+    "Format the current Markdown file with markers format",
+    null,
+) {
+    override fun update(e: AnActionEvent) {
+        e.presentation.isEnabledAndVisible = e.project != null && markdownFile(e) != null
+    }
+
+    override fun actionPerformed(e: AnActionEvent) {
+        val project = e.project ?: return
+        val file = markdownFile(e) ?: return
+        val doc = FileDocumentManager.getInstance().getDocument(file) ?: return
+        val text = doc.text
+        val cmd = listOf(MarkersSettings.cliPath) + MarkersCli.formatArgs()
+        ApplicationManager.getApplication().executeOnPooledThread {
+            try {
+                val proc = ProcessBuilder(cmd).redirectErrorStream(true).start()
+                proc.outputStream.use { it.write(text.toByteArray()) }
+                val output = proc.inputStream.bufferedReader().readText()
+                val code = proc.waitFor()
+                ApplicationManager.getApplication().invokeLater {
+                    if (code != 0) {
+                        notifyError(
+                            project,
+                            "markers format failed (exit $code):\n${output.take(500)}",
+                        )
+                    } else if (output != text) {
+                        WriteCommandAction.runWriteCommandAction(project) {
+                            doc.setText(output)
+                        }
+                        notifyInfo(project, "Formatted ${file.name}")
+                    }
+                }
+            } catch (ex: Exception) {
+                ApplicationManager.getApplication().invokeLater {
+                    notifyError(
+                        project,
+                        "Failed to run markers format: ${ex.message} — install it or set the CLI path in Settings → Tools → markers",
+                    )
+                }
+            }
         }
     }
 }
