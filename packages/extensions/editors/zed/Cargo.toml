@@ -1,0 +1,19 @@
+[package]
+name = "markers-zed"
+version = "0.0.1"
+edition = "2021"
+description = "Zed extension: Markdown TOC, lint and render via markers-markdown"
+license = "MIT"
+repository = "https://github.com/hieudoanm/markers"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+markers-markdown = { path = "../../../../crates/markers-markdown" }
+markers-site = { path = "../../../../crates/markers-site" }
+zed_extension_api = "=0.7.0"
+
+[profile.release]
+opt-level = "z"
+lto = true

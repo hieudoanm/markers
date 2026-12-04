@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>io.github.hieudoanm.markers.idea</id>
+    <name>markers — Static Site Generator</name>
+    <vendor>hieudoanm</vendor>
+    <description><![CDATA[
+        Build, graph and serve Markdown sites with the `markers` CLI.
+
+        Provides actions to run `markers build`, `markers graph`,
+        `markers serve` and `markers init` against the project — content and
+        output directories plus the CLI path are configurable in
+        Settings → Tools → markers.
+
+        Requires the `markers` CLI on PATH (configurable in Settings).
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup
+            id="markers"
+            displayType="BALLOON"/>
+        <applicationService
+            serviceImplementation="com.markers.idea.MarkersSettings"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.markers.idea.MarkersSettingsConfigurable"
+            id="com.markers.idea.settings"
+            displayName="markers"/>
+    </extensions>
+
+    <actions>
+        <group id="markers" text="markers" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="markers.BuildSite" class="com.markers.idea.actions.BuildSiteAction"
+                    text="Build Site" description="Build the Markdown site with markers build"/>
+            <action id="markers.BuildGraph" class="com.markers.idea.actions.BuildGraphAction"
+                    text="Build Link Graph" description="Build the page-link graph with markers graph"/>
+            <action id="markers.ServeSite" class="com.markers.idea.actions.ServeSiteAction"
+                    text="Serve Site" description="Build then serve the site locally"/>
+            <action id="markers.InitSite" class="com.markers.idea.actions.InitSiteAction"
+                    text="Init markers Site" description="Scaffold a starter markers project"/>
+        </group>
+    </actions>
+</idea-plugin>

@@ -4,11 +4,14 @@ import type { IconType } from 'react-icons';
 import {
   PiAppleLogo,
   PiBrain,
+  PiCode,
   PiDownloadSimple,
   PiLinuxLogo,
+  PiPuzzlePiece,
   PiTerminal,
   PiWindowsLogo,
 } from 'react-icons/pi';
+import { SiJetbrains } from 'react-icons/si';
 
 export const metadata: Metadata = {
   title: 'Downloads',
@@ -78,6 +81,44 @@ const CLI: Cell[] = [
   },
 ];
 
+const EDITOR_EXT: Cell[] = [
+  {
+    name: 'VS Code',
+    icon: PiCode,
+    desc: 'Markdown preview, TOC, lint and word count — powered by @markers/wasm.',
+    assets: [
+      {
+        label: 'VS Code (.vsix)',
+        href: `${RELEASES}/extension-vscode-markers.vsix`,
+      },
+    ],
+  },
+  {
+    name: 'Zed',
+    icon: PiTerminal,
+    desc: 'Zed editor extension.',
+    assets: [
+      {
+        label: 'Zed (.tar.gz)',
+        href: `${RELEASES}/extension-zed-markers.tar.gz`,
+      },
+    ],
+  },
+  {
+    name: 'JetBrains',
+    icon: SiJetbrains,
+    desc: 'IntelliJ Platform plugin for JetBrains IDEs.',
+    assets: [
+      {
+        // Versioned asset name — bump together with pluginVersion in
+        // packages/extensions/editors/jetbrains/gradle.properties.
+        label: 'JetBrains (.zip)',
+        href: `${RELEASES}/extension-jetbrains-markers-0.0.1.zip`,
+      },
+    ],
+  },
+];
+
 const MODELS: Cell[] = [];
 
 function Section({
@@ -142,7 +183,8 @@ const Downloads: FC = () => (
             Download markers
           </h1>
           <p className="text-base-content/60 mt-3 text-lg">
-            Static sites from Markdown, in one Rust binary.
+            Static sites from Markdown, in one Rust binary — plus editor
+            extensions.
           </p>
           <p className="text-base-content/60 mt-3 text-lg">
             Assets are in the{' '}
@@ -155,6 +197,10 @@ const Downloads: FC = () => (
 
         <Section icon={PiTerminal} title="CLI">
           <CardGrid cells={CLI} cols="lg:grid-cols-4" />
+        </Section>
+
+        <Section icon={PiPuzzlePiece} title="Editor Extensions">
+          <CardGrid cells={EDITOR_EXT} cols="lg:grid-cols-3" />
         </Section>
 
         {MODELS.length > 0 && (

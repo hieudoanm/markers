@@ -73,11 +73,16 @@ concern. The dependency direction is acyclic:
 | `markers-theme`    | Embedded `md.css`, site chrome, `page.html` template                      | none                      |
 | `markers-graph`    | Page-link graph extraction + HTML/JSON/DOT rendering                      | markers-markdown          |
 | `markers-wiki`     | Wikipedia: URL parse → REST fetch → extract → convert → normalize         | reqwest, scraper, htmd, … |
+| `markers-grobid`   | Academic PDF corpus → TEI/Markdown pipeline (GROBID)                      | —                         |
+| `markers-landing`  | OG image / landing asset generation                                       | —                         |
+| `markers-wasm`     | `#[wasm_bindgen]` JSON-string exports over `markers-markdown` for editors | wasm-bindgen              |
 
 `markers-build` exists so both the CLI and the MCP server share one pipeline;
 `markers-wiki` is deliberately independent of the site crates — its stages (url
 → client → extractor → converter → normalizer → metadata) are reusable for other
-content sources.
+content sources. `markers-wasm` exposes the same Markdown pipeline to the editor
+extensions under `packages/extensions/editors/` — see
+[Editor extensions](extensions.md).
 
 ## Build pipeline
 

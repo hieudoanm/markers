@@ -19,6 +19,13 @@ page. Single Rust binary, no Node.js or runtime dependencies.
 - `crates/markers-grobid` — academic PDF corpus → TEI/Markdown pipeline
 - `crates/markers-mcp` — MCP server exposing `markers_*` tools
 - `crates/markers-landing` — OG image / landing asset generation (Rust)
+- `crates/markers-wasm` — `#[wasm_bindgen]` exports over `markers-markdown`
+  (render + lint) for the editor extensions; pnpm package `@markers/wasm`
+- `packages/extensions/editors/{vscode,zed,jetbrains}` — editor extensions:
+  VS Code (`markers-vscode`, preview/TOC/lint/word-count/editing + CLI
+  commands via `@markers/wasm`), Zed (`markers-zed`, slash commands
+  embedding `markers-markdown`), JetBrains (`markers-jetbrains`, Kotlin
+  plugin shelling out to the `markers` CLI)
 - `packages/landing` — Next.js marketing/docs site → GitHub Pages
 - `packages/desktop` — desktop app wrapper
 - `packages/md.scss` — `md.css` stylesheet source (standalone pnpm project;

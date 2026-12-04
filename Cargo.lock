@@ -1383,6 +1383,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "markers-wasm"
+version = "0.0.1"
+dependencies = [
+ "markers-markdown",
+ "markers-site",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "markers-wiki"
 version = "0.0.1"
 dependencies = [
