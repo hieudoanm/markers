@@ -2,6 +2,7 @@
   "name": "markers-vscode",
   "displayName": "markers",
   "description": "Markdown preview, table of contents, linting, word count and editing tools powered by markers — plus site build/serve/graph commands",
+  "icon": "icons/icon.png",
   "version": "0.0.1",
   "private": true,
   "publisher": "hieudoanm",
