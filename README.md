@@ -242,7 +242,7 @@ cargo fmt              # formatting
 
 ## Layout
 
-A Cargo workspace: two binaries plus six library crates.
+A Cargo workspace: two binaries plus eight library crates.
 
 ```text
 crates/
@@ -254,8 +254,10 @@ crates/
 ├── markers-markdown/   # Markdown → HTML: outlines, alerts, link rewriting
 ├── markers-theme/      # embedded md.css + site chrome + page template
 ├── markers-graph/      # page-link graph extraction and rendering
-└── markers-wiki/       # Wikipedia → Markdown: REST client, extractor,
-                       #   converter, normalizer
+├── markers-wiki/       # Wikipedia → Markdown: REST client, extractor,
+│                      #   converter, normalizer
+├── markers-grobid/     # academic PDF corpus → TEI/Markdown pipeline
+└── markers-landing/    # OG image / landing asset generation
 ```
 
 The root `Cargo.toml` is a virtual workspace; `markers-cli` ships the
