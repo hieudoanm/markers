@@ -5,9 +5,13 @@
 
 use std::rc::Rc;
 
-use htmd::{HtmlToMarkdown, Node};
+use htmd::HtmlToMarkdown;
+use htmd::element_handler::{Element, HandlerResult, Handlers};
+use htmd::node::{Node as MdNode, NodeType};
+use html5ever::{ParseOpts, parse_document};
+use markup5ever::tendril::TendrilSink;
 use markup5ever::{local_name, ns};
-use markup5ever_rcdom::NodeData;
+use markup5ever_rcdom::{Node, NodeData, RcDom};
 
 use crate::error::WikiError;
 use crate::metadata::file_slug;
@@ -45,15 +49,19 @@ pub struct CleanContext<'a> {
 
 /// Converts an extracted article HTML fragment to Markdown.
 pub fn to_markdown(html: &str, ctx: &CleanContext) -> Result<String, WikiError> {
-    let converter = HtmlToMarkdown::new();
-    let root = converter
-        .html_to_tree(html)
-        .map_err(|e| WikiError::Conversion(e.to_string()))?;
+    let converter = HtmlToMarkdown::builder()
+        .add_handler(vec!["math"], math_handler)
+        .build();
+    let root = parse_document(RcDom::default(), ParseOpts::default())
+        .one(html)
+        .document;
     clean_children(&root, ctx);
     if !ctx.include_references {
         drop_references_sections(&root);
     }
-    let markdown = converter.tree_to_markdown(&root);
+    let markdown = converter
+        .convert(root)
+        .map_err(|e| WikiError::Conversion(e.to_string()))?;
     if markdown.trim().is_empty() {
         return Err(WikiError::EmptyContent(ctx.article.title.clone()));
     }
@@ -89,7 +97,7 @@ fn transform_element(node: &Rc<Node>, ctx: &CleanContext) -> Option<Vec<Rc<Node>
     let NodeData::Element { name, attrs, .. } = &node.data else {
         return Some(vec![node.clone()]);
     };
-    let tag = name.local.as_ref();
+    let tag = &*name.local;
 
     if SKIP_TAGS.contains(&tag) || has_noise_class(attrs) || is_hidden(attrs) {
         return None;
@@ -99,9 +107,6 @@ fn transform_element(node: &Rc<Node>, ctx: &CleanContext) -> Option<Vec<Rc<Node>
     }
     if is_reference_marker(node, ctx) {
         return None;
-    }
-    if is_math(node) {
-        return Some(vec![math_text_node(node)]);
     }
     if tag == "section" {
         // Parsoid wraps sections in <section data-mw-section-id>; the tag
@@ -127,9 +132,8 @@ fn has_noise_class(attrs: &Attrs) -> bool {
 
 fn is_hidden(attrs: &Attrs) -> bool {
     attrs.borrow().iter().any(|a| {
-        a.name.local.as_ref() == "hidden"
-            || (a.name.local.as_ref() == "style"
-                && a.value.to_ascii_lowercase().contains("display:none"))
+        &*a.name.local == "hidden"
+            || (&*a.name.local == "style" && a.value.to_ascii_lowercase().contains("display:none"))
     })
 }
 
@@ -140,7 +144,7 @@ fn is_reference_marker(node: &Rc<Node>, ctx: &CleanContext) -> bool {
     let NodeData::Element { name, attrs, .. } = &node.data else {
         return false;
     };
-    if name.local.as_ref() != "sup" {
+    if &*name.local != "sup" {
         return false;
     }
     let class = attr_value(attrs, "class").unwrap_or_default();
@@ -159,64 +163,71 @@ fn is_reference_container(attrs: &Attrs) -> bool {
         .any(|c| class.contains(c))
 }
 
-fn is_math(node: &Rc<Node>) -> bool {
-    let NodeData::Element { name, attrs, .. } = &node.data else {
-        return false;
-    };
-    if name.local.as_ref() == "math" {
-        return true;
-    }
-    attr_value(attrs, "class")
-        .map(|c| c.contains("mwe-math"))
-        .unwrap_or(false)
-}
-
-/// Replaces a MathML/math-span element with a text node holding LaTeX.
-fn math_text_node(node: &Rc<Node>) -> Rc<Node> {
-    let tex = find_annotation(node).unwrap_or_else(|| all_text(node));
+/// MathML → LaTeX, registered as an htmd element handler so the `$…$`
+/// delimiters are emitted as Markdown rather than escaped text.
+fn math_handler(_: &dyn Handlers, element: &Element) -> Option<HandlerResult> {
+    let node = element.node;
+    let tex = find_tex_annotation(node).unwrap_or_else(|| md_all_text(node));
     let tex = tex.trim();
     if tex.is_empty() {
-        return Node::new(NodeData::Text {
-            contents: std::cell::RefCell::new(" ".into()),
-        });
+        return Some(HandlerResult::from(" "));
     }
-    let display = is_display_math(node);
-    let md = if display {
+    let md = if md_is_display_math(node) {
         format!("\n\n$${tex}$$\n\n")
     } else {
         format!(" ${tex}$ ")
     };
-    Node::new(NodeData::Text {
-        contents: std::cell::RefCell::new(md.as_str().into()),
-    })
-}
-
-fn is_display_math(node: &Rc<Node>) -> bool {
-    let NodeData::Element { attrs, .. } = &node.data else {
-        return false;
-    };
-    let class = attr_value(attrs, "class").unwrap_or_default();
-    class.contains("mwe-math-display") || class.contains("mwe-math-fallback")
+    Some(HandlerResult::from(md))
 }
 
 /// Finds the `<annotation encoding="application/x-tex">` LaTeX source inside
-/// a MathML tree, falling back handled by the caller.
-fn find_annotation(node: &Rc<Node>) -> Option<String> {
-    if let NodeData::Element { name, attrs, .. } = &node.data {
-        if name.local.as_ref() == "annotation"
-            && attr_value(attrs, "encoding")
+/// a MathML tree; the caller falls back to plain text when absent.
+fn find_tex_annotation(node: &MdNode) -> Option<String> {
+    node.find(|n| {
+        n.tag_name() == Some("annotation")
+            && n.attr("encoding")
                 .map(|e| e.contains("x-tex"))
                 .unwrap_or(false)
-        {
-            return Some(all_text(node));
+    })
+    .map(|n| md_all_text(&n))
+}
+
+/// Display math is marked on the `mwe-math-*` wrapper span (or `display`
+/// attribute), which is an ancestor of the `<math>` element.
+fn md_is_display_math(node: &MdNode) -> bool {
+    let mut current = Some(node.clone());
+    for _ in 0..4 {
+        let Some(n) = current else { return false };
+        if let Some(class) = n.attr("class") {
+            let class = class.to_ascii_lowercase();
+            if class.contains("mwe-math-display") || class.contains("mwe-math-fallback") {
+                return true;
+            }
         }
-    }
-    for child in node.children.borrow().iter() {
-        if let Some(found) = find_annotation(child) {
-            return Some(found);
+        if n.attr("display").map(|d| &*d == "block").unwrap_or(false) {
+            return true;
         }
+        current = n.parent();
     }
-    None
+    false
+}
+
+fn md_all_text(node: &MdNode) -> String {
+    let mut out = String::new();
+    md_collect_text(node, &mut out);
+    out
+}
+
+fn md_collect_text(node: &MdNode, out: &mut String) {
+    if node.node_type() == NodeType::Text {
+        if let Some(text) = node.text() {
+            out.push_str(&text);
+        }
+        return;
+    }
+    for child in node.children().iter() {
+        md_collect_text(&child, out);
+    }
 }
 
 fn all_text(node: &Rc<Node>) -> String {
@@ -241,9 +252,9 @@ fn collect_text(node: &Rc<Node>, out: &mut String) {
 /// `style`) that carry no Markdown meaning.
 fn rewrite_attrs(attrs: &Attrs, ctx: &CleanContext) {
     let mut attrs = attrs.borrow_mut();
-    let is_link = attrs.iter().any(|a| a.name.local.as_ref() == "href");
+    let is_link = attrs.iter().any(|a| &*a.name.local == "href");
     for attr in attrs.iter_mut() {
-        let name = attr.name.local.as_ref();
+        let name = &*attr.name.local;
         if name == "href" || name == "src" {
             if let Some(abs) = absolutize(&attr.value, ctx, is_link) {
                 attr.value = abs.into();
@@ -253,7 +264,7 @@ fn rewrite_attrs(attrs: &Attrs, ctx: &CleanContext) {
     if ctx.local_links && is_link {
         localize_wiki_link(&mut attrs, ctx);
     }
-    attrs.retain(|a| !is_stripped_name(a.name.local.as_ref()));
+    attrs.retain(|a| !is_stripped_name(&a.name.local));
 }
 
 /// MediaWiki namespaces whose `/wiki/` links are not articles.
@@ -279,7 +290,7 @@ const NAMESPACES: &[&str] = &[
 /// Non-article namespaces and non-wiki links are left untouched.
 fn localize_wiki_link(attrs: &mut Vec<markup5ever::Attribute>, ctx: &CleanContext) {
     let prefix = format!("{}/wiki/", ctx.article.wiki_root);
-    let Some(href_idx) = attrs.iter().position(|a| a.name.local.as_ref() == "href") else {
+    let Some(href_idx) = attrs.iter().position(|a| &*a.name.local == "href") else {
         return;
     };
     let href = attrs[href_idx].value.to_string();
@@ -295,7 +306,7 @@ fn localize_wiki_link(attrs: &mut Vec<markup5ever::Attribute>, ctx: &CleanContex
     }
     let page_url = format!("{prefix}{title_part}");
     attrs[href_idx].value = format!("{}.md{suffix}", file_slug(&title)).into();
-    if let Some(t) = attrs.iter_mut().find(|a| a.name.local.as_ref() == "title") {
+    if let Some(t) = attrs.iter_mut().find(|a| &*a.name.local == "title") {
         t.value = page_url.into();
     } else {
         attrs.push(markup5ever::Attribute {
@@ -392,7 +403,7 @@ fn attr_value(attrs: &Attrs, name: &str) -> Option<String> {
     attrs
         .borrow()
         .iter()
-        .find(|a| a.name.local.as_ref() == name)
+        .find(|a| &*a.name.local == name)
         .map(|a| a.value.to_string())
 }
 
@@ -426,7 +437,7 @@ fn heading_level(node: &Rc<Node>) -> Option<u8> {
     let NodeData::Element { name, .. } = &node.data else {
         return None;
     };
-    let tag = name.local.as_ref();
+    let tag = &*name.local;
     if tag.len() == 2 && tag.starts_with('h') && tag.as_bytes()[1].is_ascii_digit() {
         tag.as_bytes()[1].checked_sub(b'0')
     } else {
