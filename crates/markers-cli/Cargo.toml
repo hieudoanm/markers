@@ -18,5 +18,5 @@ markers-landing = { path = "../markers-landing" }
 markers-markdown = { path = "../markers-markdown" }
 markers-site = { path = "../markers-site" }
 markers-wiki = { path = "../markers-wiki" }
-serde_json = "=1.0.156"
+serde_json = "=1.0.157"
 tokio = { version = "=1.54.1", features = ["rt-multi-thread"] }
