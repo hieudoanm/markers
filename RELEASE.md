@@ -6,12 +6,14 @@ single-page `markers landing` sites. No Node.js, no runtime dependencies.
 
 ### Download
 
-| Platform            | Asset                                    |
-| ------------------- | ---------------------------------------- |
-| Linux x86_64        | `cli-markers-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `cli-markers-aarch64-apple-darwin`       |
-| macOS Intel         | `cli-markers-x86_64-apple-darwin`        |
-| Windows x86_64      | `cli-markers-x86_64-pc-windows-msvc.exe` |
+| Platform            | Asset                                     |
+| ------------------- | ----------------------------------------- |
+| Linux x86_64        | `cli-markers-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-markers-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-markers-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-markers-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-markers-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-markers-aarch64-pc-windows-msvc.exe` |
 
 Editor extensions:
 
