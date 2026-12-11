@@ -13,7 +13,7 @@ anyhow = "=1.0.105"
 tracing = "=0.1.44"
 chrono = { version = "=0.4.46", features = ["serde"] }
 futures = "=0.3.34"
-rusqlite = { version = "=0.43.0", features = ["bundled"] }
+rusqlite = { version = "=0.44.0", features = ["bundled"] }
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 urlencoding = "=2.1.3"
