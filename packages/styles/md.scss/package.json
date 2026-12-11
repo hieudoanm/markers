@@ -34,7 +34,7 @@
     "examples": "ts-node ./scripts/examples.ts"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "prettier": "3.10.2",
     "rimraf": "6.1.4",
     "sass": "1.109.0",
