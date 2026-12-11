@@ -11,7 +11,7 @@ tokio = { version = "=1.54.1", features = ["full"] }
 roxmltree = "=0.21.2"
 anyhow = "=1.0.105"
 tracing = "=0.1.44"
-chrono = { version = "=0.4.45", features = ["serde"] }
+chrono = { version = "=0.4.46", features = ["serde"] }
 futures = "=0.3.34"
 rusqlite = { version = "=0.43.0", features = ["bundled"] }
 serde = { version = "=1.0.230", features = ["derive"] }
