@@ -1,7 +1,7 @@
 {
-  "name": "markers-vscode",
-  "displayName": "markers",
-  "description": "Markdown preview, table of contents, linting, word count and editing tools powered by markers — plus site build/serve/graph commands",
+  "name": "open-md-vscode",
+  "displayName": "OpenMD",
+  "description": "Markdown preview, table of contents, linting, word count and editing tools powered by open-md — plus site build/serve/graph commands",
   "icon": "icons/icon.png",
   "version": "0.0.1",
   "private": true,
@@ -14,11 +14,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hieudoanm/markers.git"
+    "url": "git+https://github.com/hieudoanm/open.md.git"
   },
-  "homepage": "https://github.com/hieudoanm/markers",
+  "homepage": "https://github.com/hieudoanm/open.md",
   "bugs": {
-    "url": "https://github.com/hieudoanm/markers/issues"
+    "url": "https://github.com/hieudoanm/open.md/issues"
   },
   "categories": [
     "Other",
@@ -27,7 +27,7 @@
   ],
   "keywords": [
     "markdown",
-    "markers",
+    "open-md",
     "preview",
     "lint",
     "static-site"
@@ -44,161 +44,161 @@
   "contributes": {
     "commands": [
       {
-        "command": "markers.preview",
+        "command": "openmd.preview",
         "title": "Preview Markdown",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.refreshPreview",
+        "command": "openmd.refreshPreview",
         "title": "Refresh Preview",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.insertToc",
+        "command": "openmd.insertToc",
         "title": "Insert/Update Table of Contents",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleBold",
+        "command": "openmd.toggleBold",
         "title": "Toggle Bold",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleItalic",
+        "command": "openmd.toggleItalic",
         "title": "Toggle Italic",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleStrikethrough",
+        "command": "openmd.toggleStrikethrough",
         "title": "Toggle Strikethrough",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleInlineCode",
+        "command": "openmd.toggleInlineCode",
         "title": "Toggle Inline Code",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleHeading",
+        "command": "openmd.toggleHeading",
         "title": "Toggle Heading",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleBulletList",
+        "command": "openmd.toggleBulletList",
         "title": "Toggle Bullet List",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleOrderedList",
+        "command": "openmd.toggleOrderedList",
         "title": "Toggle Ordered List",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.toggleTaskList",
+        "command": "openmd.toggleTaskList",
         "title": "Toggle Task List",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.buildSite",
+        "command": "openmd.buildSite",
         "title": "Build Site",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.buildGraph",
+        "command": "openmd.buildGraph",
         "title": "Build Link Graph",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.serveSite",
+        "command": "openmd.serveSite",
         "title": "Serve Site",
-        "category": "markers"
+        "category": "open-md"
       },
       {
-        "command": "markers.wordCountDetails",
+        "command": "openmd.wordCountDetails",
         "title": "Word Count Details",
-        "category": "markers"
+        "category": "open-md"
       }
     ],
     "keybindings": [
       {
-        "command": "markers.preview",
+        "command": "openmd.preview",
         "key": "ctrl+shift+v",
         "mac": "ctrl+shift+v",
         "when": "editorLangId == markdown"
       },
       {
-        "command": "markers.toggleBold",
+        "command": "openmd.toggleBold",
         "key": "ctrl+b",
         "mac": "ctrl+b",
         "when": "editorLangId == markdown && textInputFocus"
       },
       {
-        "command": "markers.toggleItalic",
+        "command": "openmd.toggleItalic",
         "key": "ctrl+i",
         "mac": "ctrl+i",
         "when": "editorLangId == markdown && textInputFocus"
       },
       {
-        "command": "markers.toggleStrikethrough",
+        "command": "openmd.toggleStrikethrough",
         "key": "ctrl+shift+x",
         "mac": "ctrl+shift+x",
         "when": "editorLangId == markdown && textInputFocus"
       },
       {
-        "command": "markers.toggleInlineCode",
+        "command": "openmd.toggleInlineCode",
         "key": "ctrl+shift+`",
         "when": "editorLangId == markdown && textInputFocus"
       }
     ],
     "configuration": {
-      "title": "markers",
+      "title": "open-md",
       "properties": {
-        "markers.lint.enabled": {
+        "openmd.lint.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show markers lint diagnostics in Markdown files"
+          "description": "Show open-md lint diagnostics in Markdown files"
         },
-        "markers.formatOnSave": {
+        "openmd.formatOnSave": {
           "type": "boolean",
           "default": true,
-          "description": "Format Markdown files with markers on save"
+          "description": "Format Markdown files with open-md on save"
         },
-        "markers.cliPath": {
+        "openmd.cliPath": {
           "type": "string",
-          "default": "markers",
-          "description": "Path to the markers CLI used by the site commands"
+          "default": "open-md",
+          "description": "Path to the open-md CLI used by the site commands"
         },
-        "markers.contentDir": {
+        "openmd.contentDir": {
           "type": "string",
           "default": "docs",
-          "description": "Content directory passed to markers build/graph/serve"
+          "description": "Content directory passed to open-md build/graph/serve"
         },
-        "markers.outputDir": {
+        "openmd.outputDir": {
           "type": "string",
           "default": "dist",
-          "description": "Output directory passed to markers build/serve (-o)"
+          "description": "Output directory passed to open-md build/serve (-o)"
         },
-        "markers.servePort": {
+        "openmd.servePort": {
           "type": "number",
           "default": 8080,
-          "description": "Port for markers serve"
+          "description": "Port for open-md serve"
         }
       }
     }
   },
   "scripts": {
-    "build:wasm": "pnpm --filter @markers/wasm run build:wasm",
+    "build:wasm": "pnpm --filter @open-md/wasm run build:wasm",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
-    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/extension-vscode-markers.vsix",
+    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/extension-vscode-open-md.vsix",
     "clean": "rimraf dist build"
   },
   "dependencies": {
-    "@markers/wasm": "workspace:*"
+    "@open-md/wasm": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

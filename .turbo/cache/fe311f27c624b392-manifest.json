@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "files": {
+    "packages/styles/base.css/.turbo/turbo-lint.log": {
+      "size": 28,
+      "mtime_nanos": 1797165511707375731,
+      "mode": 420,
+      "is_dir": false
+    }
+  },
+  "order": ["packages/styles/base.css/.turbo/turbo-lint.log"]
+}

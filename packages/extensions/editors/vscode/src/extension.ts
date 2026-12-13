@@ -1,6 +1,6 @@
-// markers — VS Code extension entry point. Wires the markdown features
+// open-md — VS Code extension entry point. Wires the markdown features
 // (preview, TOC, edit toggles, lint, word count) and the site commands
-// that shell out to the `markers` CLI.
+// that shell out to the `open-md` CLI.
 
 import * as vscode from 'vscode';
 import { registerEditCommands } from './edit';
@@ -22,16 +22,16 @@ export const activate = (context: vscode.ExtensionContext): void => {
   registerWordCount(context);
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('markers.preview', () => {
+    vscode.commands.registerCommand('openmd.preview', () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor || !isMarkdown(editor.document)) {
-        vscode.window.showWarningMessage('markers: open a Markdown file first');
+        vscode.window.showWarningMessage('open-md: open a Markdown file first');
         return;
       }
       showPreview(editor.document);
     }),
-    vscode.commands.registerCommand('markers.insertToc', insertToc),
-    vscode.commands.registerCommand('markers.refreshPreview', refreshAll),
+    vscode.commands.registerCommand('openmd.insertToc', insertToc),
+    vscode.commands.registerCommand('openmd.refreshPreview', refreshAll),
     vscode.workspace.onDidChangeTextDocument((e) => {
       if (isMarkdown(e.document)) scheduleRefresh(e.document);
     }),

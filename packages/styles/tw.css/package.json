@@ -1,5 +1,5 @@
 {
-  "name": "@markers/tw.css",
+  "name": "@open-md/tw.css",
   "version": "0.0.1",
   "description": "Tailwind SCSS",
   "private": true,
@@ -7,13 +7,13 @@
     "tailwind",
     "scss"
   ],
-  "homepage": "https://github.com/hieudoanm/markers",
+  "homepage": "https://github.com/hieudoanm/open.md",
   "bugs": {
-    "url": "https://github.com/hieudoanm/markers/issues"
+    "url": "https://github.com/hieudoanm/open.md/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hieudoanm/markers.git"
+    "url": "git+https://github.com/hieudoanm/open.md.git"
   },
   "license": "MIT",
   "author": {

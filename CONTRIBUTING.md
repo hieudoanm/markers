@@ -1,6 +1,6 @@
-# Contributing to markers
+# Contributing to open-md
 
-Thanks for contributing to markers, a static site generator for documentation —
+Thanks for contributing to open-md, a static site generator for documentation —
 point it at a folder of Markdown and get a complete static site plus a link
 graph.
 
@@ -8,22 +8,22 @@ graph.
 
 A Cargo workspace with two binaries and six library crates under `crates/`:
 
-- `markers-cli` — the `markers` binary (build, serve, init, wiki).
-- `markers-mcp` — the `markers-mcp` MCP server over stdio.
-- `markers-build`, `markers-site`, `markers-markdown`, `markers-theme`,
-  `markers-graph`, `markers-wiki` — pipeline, discovery, rendering, graph, and
+- `open-md-cli` — the `open-md` binary (build, serve, init, wiki).
+- `open-md-mcp` — the `open-md-mcp` MCP server over stdio.
+- `open-md-build`, `open-md-site`, `open-md-markdown`, `open-md-theme`,
+  `open-md-graph`, `open-md-wiki` — pipeline, discovery, rendering, graph, and
   Wikipedia import.
 - `packages/landing` — docs site deployed to GitHub Pages.
 
-Dependency direction: `markers-cli`/`markers-mcp` → `markers-build`/
-`markers-theme`/`markers-graph` → `markers-markdown` → `markers-site`. Keep it
+Dependency direction: `open-md-cli`/`open-md-mcp` → `open-md-build`/
+`open-md-theme`/`open-md-graph` → `open-md-markdown` → `open-md-site`. Keep it
 acyclic.
 
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/markers.git
-cd markers
+git clone https://github.com/hieudoanm/open.md.git
+cd open-md
 cargo build
 ```
 
@@ -38,7 +38,7 @@ cargo test --workspace
 ## Conventions
 
 - The directory layout is the configuration — no config file beyond optional
-  `markers.yaml` and frontmatter.
+  `open-md.yaml` and frontmatter.
 - Internal Markdown links must be rewritten to clean trailing-slash URLs;
   broken links stay untouched so they remain visible.
 - Keep crates lean; errors are `Result<_, String>`.

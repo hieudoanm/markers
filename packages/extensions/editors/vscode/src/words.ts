@@ -18,7 +18,7 @@ export const registerWordCount = (context: vscode.ExtensionContext): void => {
     vscode.StatusBarAlignment.Right,
     100
   );
-  item.command = 'markers.wordCountDetails';
+  item.command = 'openmd.wordCountDetails';
   context.subscriptions.push(item);
 
   const update = (doc?: vscode.TextDocument): void => {
@@ -40,13 +40,13 @@ export const registerWordCount = (context: vscode.ExtensionContext): void => {
       if (e.document === vscode.window.activeTextEditor?.document)
         update(e.document);
     }),
-    vscode.commands.registerCommand('markers.wordCountDetails', () => {
+    vscode.commands.registerCommand('openmd.wordCountDetails', () => {
       const d = vscode.window.activeTextEditor?.document;
       if (!d) return;
       const text = d.getText();
       const words = countWords(text);
       void vscode.window.showInformationMessage(
-        `markers: ${words.toLocaleString()} words, ${text.length.toLocaleString()} characters, ${d.lineCount} lines`
+        `open-md: ${words.toLocaleString()} words, ${text.length.toLocaleString()} characters, ${d.lineCount} lines`
       );
     })
   );

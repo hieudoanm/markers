@@ -1,46 +1,46 @@
 <idea-plugin>
-    <id>io.github.hieudoanm.markers.idea</id>
-    <name>markers — Static Site Generator</name>
+    <id>io.github.hieudoanm.openmd.idea</id>
+    <name>OpenMD — Static Site Generator</name>
     <vendor>hieudoanm</vendor>
     <description><![CDATA[
-        Build, graph and serve Markdown sites with the `markers` CLI.
+        Build, graph and serve Markdown sites with the `open-md` CLI.
 
-        Provides actions to run `markers build`, `markers graph`,
-        `markers serve` and `markers init` against the project — content and
+        Provides actions to run `open-md build`, `open-md graph`,
+        `open-md serve` and `open-md init` against the project — content and
         output directories plus the CLI path are configurable in
-        Settings → Tools → markers.
+        Settings → Tools → open-md.
 
-        Requires the `markers` CLI on PATH (configurable in Settings).
+        Requires the `open-md` CLI on PATH (configurable in Settings).
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <notificationGroup
-            id="markers"
+            id="open-md"
             displayType="BALLOON"/>
         <applicationService
-            serviceImplementation="com.markers.idea.MarkersSettings"/>
+            serviceImplementation="com.openmd.idea.OpenMDSettings"/>
         <applicationConfigurable
             parentId="tools"
-            instance="com.markers.idea.MarkersSettingsConfigurable"
-            id="com.markers.idea.settings"
-            displayName="markers"/>
+            instance="com.openmd.idea.OpenMDSettingsConfigurable"
+            id="com.openmd.idea.settings"
+            displayName="OpenMD"/>
     </extensions>
 
     <actions>
-        <group id="markers" text="markers" popup="true">
+        <group id="open-md" text="open-md" popup="true">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
-            <action id="markers.BuildSite" class="com.markers.idea.actions.BuildSiteAction"
-                    text="Build Site" description="Build the Markdown site with markers build"/>
-            <action id="markers.BuildGraph" class="com.markers.idea.actions.BuildGraphAction"
-                    text="Build Link Graph" description="Build the page-link graph with markers graph"/>
-            <action id="markers.ServeSite" class="com.markers.idea.actions.ServeSiteAction"
+            <action id="openmd.BuildSite" class="com.openmd.idea.actions.BuildSiteAction"
+                    text="Build Site" description="Build the Markdown site with open-md build"/>
+            <action id="openmd.BuildGraph" class="com.openmd.idea.actions.BuildGraphAction"
+                    text="Build Link Graph" description="Build the page-link graph with open-md graph"/>
+            <action id="openmd.ServeSite" class="com.openmd.idea.actions.ServeSiteAction"
                     text="Serve Site" description="Build then serve the site locally"/>
-            <action id="markers.InitSite" class="com.markers.idea.actions.InitSiteAction"
-                    text="Init markers Site" description="Scaffold a starter markers project"/>
-            <action id="markers.FormatMarkdown" class="com.markers.idea.actions.FormatMarkdownAction"
-                    text="Format Markdown" description="Format the current Markdown file with markers format"/>
+            <action id="openmd.InitSite" class="com.openmd.idea.actions.InitSiteAction"
+                    text="Init open-md Site" description="Scaffold a starter open-md project"/>
+            <action id="openmd.FormatMarkdown" class="com.openmd.idea.actions.FormatMarkdownAction"
+                    text="Format Markdown" description="Format the current Markdown file with open-md format"/>
         </group>
     </actions>
 </idea-plugin>

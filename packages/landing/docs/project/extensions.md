@@ -5,56 +5,56 @@ order: 7
 
 # Editor extensions
 
-`markers` ships editor integrations alongside the CLI — Markdown preview,
+`open-md` ships editor integrations alongside the CLI — Markdown preview,
 linting, table of contents, and site commands inside VS Code, Zed, and JetBrains
 IDEs. All of them are powered by the same Rust crates as the CLI: the VS Code
-extension uses the `@markers/wasm` WebAssembly build of `markers-markdown`, the
-JetBrains plugin shells out to the `markers` binary, and the Zed extension is a
+extension uses the `@open-md/wasm` WebAssembly build of `open-md-markdown`, the
+JetBrains plugin shells out to the `open-md` binary, and the Zed extension is a
 small Rust/WASM language extension.
 
 Prebuilt artifacts are attached to every
-[GitHub release](https://github.com/hieudoanm/markers/releases/latest) — see
+[GitHub release](https://github.com/hieudoanm/open.md/releases/latest) — see
 [Downloads](/downloads/).
 
-## VS Code — `markers-vscode`
+## VS Code — `open-md-vscode`
 
 One extension replaces the usual Markdown stack (docs-markdown,
 markdown-all-in-one, markdownlint, wordcount):
 
-- Live Markdown preview rendered by `@markers/wasm` with the `md.css` theme
+- Live Markdown preview rendered by `@open-md/wasm` with the `md.css` theme
 - Insertable table of contents from the rendered outline
 - Editing toggles (bold, italic, strikethrough, inline code, heading cycle,
   lists)
-- Lint diagnostics (`MD###` rules from `markers-markdown::lint`)
+- Lint diagnostics (`MD###` rules from `open-md-markdown::lint`)
 - Status-bar word count
-- `markers build|graph|serve` commands via the workspace `markers` CLI
+- `open-md build|graph|serve` commands via the workspace `open-md` CLI
 
 Install the `.vsix` from the
-[latest release](https://github.com/hieudoanm/markers/releases/latest) with
-`code --install-extension extension-vscode-markers.vsix`, or build it from
+[latest release](https://github.com/hieudoanm/open.md/releases/latest) with
+`code --install-extension extension-vscode-open-md.vsix`, or build it from
 source:
 
 ```bash
-pnpm --filter markers-vscode package   # → build/extension-vscode-markers.vsix
+pnpm --filter open-md-vscode package   # → build/extension-vscode-open-md.vsix
 ```
 
-## Zed — `markers-zed`
+## Zed — `open-md-zed`
 
 Language recognition and Markdown workflow support for Zed, distributed as a
-source tarball (`extension-zed-markers.tar.gz`). Install via Zed's extension
+source tarball (`extension-zed-open-md.tar.gz`). Install via Zed's extension
 viewer or `zed: install extension` from the downloaded archive.
 
 ```bash
 make -C packages/extensions/editors/zed package
-# → download/extension-zed-markers.tar.gz
+# → download/extension-zed-open-md.tar.gz
 ```
 
-## JetBrains — `markers-jetbrains`
+## JetBrains — `open-md-jetbrains`
 
-IntelliJ Platform plugin (`io.github.hieudoanm.markers.idea`) for IntelliJ IDEA
-and the other JetBrains IDEs. Wraps the `markers` CLI — build/graph/serve
+IntelliJ Platform plugin (`io.github.hieudoanm.openmd.idea`) for IntelliJ IDEA
+and the other JetBrains IDEs. Wraps the `open-md` CLI — build/graph/serve
 actions, configurable content/output directories and CLI path under **Settings →
-Tools → markers**.
+Tools → open-md**.
 
 ```bash
 cd packages/extensions/editors/jetbrains
@@ -64,11 +64,11 @@ cd packages/extensions/editors/jetbrains
 ## Workspace layout
 
 ```text
-crates/markers-wasm/                    # #[wasm_bindgen] exports over markers-markdown
+crates/open-md-wasm/                    # #[wasm_bindgen] exports over open-md-markdown
 packages/extensions/editors/
-├── vscode/    # markers-vscode — TypeScript + @markers/wasm
-├── zed/       # markers-zed — Rust → wasm32-wasip2
-└── jetbrains/ # markers-jetbrains — Kotlin / IntelliJ Platform
+├── vscode/    # open-md-vscode — TypeScript + @open-md/wasm
+├── zed/       # open-md-zed — Rust → wasm32-wasip2
+└── jetbrains/ # open-md-jetbrains — Kotlin / IntelliJ Platform
 ```
 
 Each extension has its own `AGENTS.md` and README with build, packaging, and

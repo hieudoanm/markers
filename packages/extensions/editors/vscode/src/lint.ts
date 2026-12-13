@@ -1,10 +1,10 @@
-// Lint: runs markers-wasm lint_markdown on open/change and publishes the
+// Lint: runs open-md-wasm lint_markdown on open/change and publishes the
 // results as VS Code diagnostics — the markdownlint replacement.
 
 import * as vscode from 'vscode';
 import { lint } from './wasm';
 
-const COLLECTION = 'markers';
+const COLLECTION = 'open-md';
 let collection: vscode.DiagnosticCollection | undefined;
 
 const severity = (s: string): vscode.DiagnosticSeverity =>
@@ -28,7 +28,7 @@ const lintDocument = (doc: vscode.TextDocument): void => {
       severity(issue.severity)
     );
     d.code = issue.rule;
-    d.source = 'markers';
+    d.source = 'open-md';
     return d;
   });
   collection.set(doc.uri, diagnostics);
@@ -40,7 +40,7 @@ export const registerLint = (context: vscode.ExtensionContext): void => {
 
   const enabled = (): boolean =>
     vscode.workspace
-      .getConfiguration('markers')
+      .getConfiguration('open-md')
       .get<boolean>('lint.enabled', true);
 
   const refresh = (doc: vscode.TextDocument): void => {
@@ -56,7 +56,7 @@ export const registerLint = (context: vscode.ExtensionContext): void => {
     vscode.workspace.onDidChangeTextDocument((e) => refresh(e.document)),
     vscode.workspace.onDidCloseTextDocument((d) => collection?.delete(d.uri)),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('markers.lint')) {
+      if (e.affectsConfiguration('openmd.lint')) {
         vscode.workspace.textDocuments.forEach(refresh);
       }
     })

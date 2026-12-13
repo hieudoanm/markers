@@ -6,13 +6,13 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'markers Desktop — PDF to Markdown',
+  title: 'open-md Desktop — PDF to Markdown',
   description:
     'Convert PDF articles to TEI XML and Markdown locally via GROBID — no upload, no cloud.'
 };
 
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
-  <html lang="en" data-theme="markers" className={inter.className}>
+  <html lang="en" data-theme="open-md" className={inter.className}>
     <body className="bg-base-200 text-base-content flex min-h-screen flex-col">
       {children}
     </body>

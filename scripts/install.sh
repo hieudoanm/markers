@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Install markers via curl: downloads the source and builds it locally.
+# Install open-md via curl: downloads the source and builds it locally.
 #
-#   curl -fsSL https://raw.githubusercontent.com/hieudoanm/markers/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.md/main/scripts/install.sh | sh
 #
 # Options (environment variables):
-#   MARKERS_REF    git ref to install (default: main; use a tag like v0.1.0)
-#   MARKERS_REPO   repository URL (default: https://github.com/hieudoanm/markers)
+#   OPEN_MD_REF    git ref to install (default: main; use a tag like v0.1.0)
+#   OPEN_MD_REPO   repository URL (default: https://github.com/hieudoanm/open.md)
 #   PREFIX        install prefix (default: ~/.local)
 #
 # Requires curl, tar and a Rust toolchain (https://rustup.rs).
 set -euo pipefail
 
-REPO="${MARKERS_REPO:-https://github.com/hieudoanm/markers}"
-REF="${MARKERS_REF:-main}"
+REPO="${OPEN_MD_REPO:-https://github.com/hieudoanm/open.md}"
+REF="${OPEN_MD_REF:-main}"
 PREFIX="${PREFIX:-$HOME/.local}"
 
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }

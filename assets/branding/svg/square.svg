@@ -14,8 +14,8 @@
 
   <!-- Header -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#e6e8ed">
-    <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">MARKERS</text>
-    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/markers</text>
+    <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">OPENMD</text>
+    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/open.md</text>
   </g>
   <path d="M72 100H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
 
@@ -26,12 +26,12 @@
         <path d="M593.8 59.1H46.2C20.7 59.1 0 79.8 0 105.2v301.5c0 25.5 20.7 46.2 46.2 46.2h547.7c25.5 0 46.2-20.7 46.1-46.1V105.2c0-25.4-20.7-46.1-46.2-46.1zM338.5 360.6H277v-120l-61.5 76.9-61.5-76.9v120H92.3V151.4h61.5l61.5 76.9 61.5-76.9h61.5v209.2zm135.3 3.1L381.5 256H443V151.4h61.5V256H566z"/>
       </g>
   </g>
-  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#e6e8ed">MARKERS</text>
+  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#e6e8ed">OPENMD</text>
 
   <!-- Footer -->
   <path d="M72 940H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e6e8ed" letter-spacing="1.5">
     <text x="72" y="978">@hieudoanm</text>
-    <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/markers/</text>
+    <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/open.md/</text>
   </g>
 </svg>

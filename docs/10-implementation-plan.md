@@ -2,13 +2,13 @@
 
 Delivered phases:
 
-1. **Core** — `markers-site`, `markers-markdown`, `markers-build`.
-2. **Presentation** — `markers-theme`, clean URLs, light/dark.
-3. **Graph** — `markers-graph` + `markers graph` artifacts.
-4. **CLI/MCP** — `markers-cli`, `markers-mcp` tools.
-5. **Ingestion** — `markers-wiki`, `markers-grobid` pipelines.
+1. **Core** — `open-md-site`, `open-md-markdown`, `open-md-build`.
+2. **Presentation** — `open-md-theme`, clean URLs, light/dark.
+3. **Graph** — `open-md-graph` + `open-md graph` artifacts.
+4. **CLI/MCP** — `open-md-cli`, `open-md-mcp` tools.
+5. **Ingestion** — `open-md-wiki`, `open-md-grobid` pipelines.
 6. **Web** — `packages/landing` docs site, `packages/desktop`,
-   `markers-landing` OG assets, `packages/styles/md.scss`.
+   `open-md-landing` OG assets, `packages/styles/md.scss`.
 
 Future candidates: richer frontmatter fields, plugin/theme system,
 search indexing.

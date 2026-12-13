@@ -10,11 +10,11 @@ POSIX-ish bash with `set -euo pipefail`.
 
 ## `install-local.sh`
 
-Run after cloning. Builds `markers-cli` + `markers-mcp` in release mode and
+Run after cloning. Builds `open-md-cli` + `open-md-mcp` in release mode and
 installs both binaries into `$PREFIX/bin` (default `~/.local/bin`):
 
 ```bash
-git clone https://github.com/hieudoanm/markers && cd markers
+git clone https://github.com/hieudoanm/open.md && cd open-md
 ./scripts/install-local.sh
 PREFIX=/usr/local ./scripts/install-local.sh   # system-wide
 ```
@@ -27,13 +27,13 @@ The curl-pipe installer — downloads the source tarball and delegates to
 `install-local.sh`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/markers/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.md/main/scripts/install.sh | sh
 ```
 
 | Variable       | Default                                | Meaning             |
 | -------------- | -------------------------------------- | ------------------- |
-| `MARKERS_REPO` | `https://github.com/hieudoanm/markers` | repository to fetch |
-| `MARKERS_REF`  | `main`                                 | branch or tag       |
+| `OPEN_MD_REPO` | `https://github.com/hieudoanm/open.md` | repository to fetch |
+| `OPEN_MD_REF`  | `main`                                 | branch or tag       |
 | `PREFIX`       | `~/.local`                             | install prefix      |
 
 Requires `curl`, `tar` and `cargo`.
@@ -41,7 +41,7 @@ Requires `curl`, `tar` and `cargo`.
 ## `examples.sh` — Wikipedia crawler + demo site
 
 Crawls Wikipedia articles into `examples/wiki/<lang>/` and builds them into a
-demo markers site at `examples/demo/`. Two independent flags:
+demo open-md site at `examples/demo/`. Two independent flags:
 
 ```bash
 ./scripts/examples.sh --crawl            # crawl + build demo site
@@ -61,7 +61,7 @@ MAX_PAGES=10 DELAY=2 ./scripts/examples.sh --crawl
 | `MAX_PAGES` | `100` **new** downloads per `--crawl` run                    |
 | `DELAY`     | `1` (seconds between requests — keep >=1 for Wikipedia)      |
 | `PORT`      | `8080`                                                       |
-| `MARKERS`   | `markers` on PATH -> `target/release/markers` -> `cargo run` |
+| `OPENMD`    | `open-md` on PATH -> `target/release/open-md` -> `cargo run` |
 
 Details worth knowing:
 
@@ -73,10 +73,10 @@ Details worth knowing:
   `examples/wiki/`.
 - Articles are grouped into per-language subdirectories — `en.wikipedia.org` ->
   `examples/wiki/en/`.
-- Filenames come from the article title via `markers wiki -o <dir>/`
+- Filenames come from the article title via `open-md wiki -o <dir>/`
   (`Rust (programming language)` -> `rust_programming_language.md`).
 - Internal links are saved as local `.md` filenames with the source URL in the
   link title, so the built demo links between pages cleanly.
 - Non-article namespaces (`File:`, `Category:`, `Template:`, `Special:`,
-  `Talk:`, ...) are skipped; conversion errors print markers' own message (rate
+  `Talk:`, ...) are skipped; conversion errors print open-md' own message (rate
   limit, 404, ...) with extra backoff on rate limits.

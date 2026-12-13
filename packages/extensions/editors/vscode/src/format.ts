@@ -1,6 +1,6 @@
 // Format: registers a DocumentFormattingEditProvider so "Format Document"
 // works, and auto-formats Markdown on save via onWillSaveTextDocument —
-// gated by the markers.formatOnSave setting (default on).
+// gated by the openmd.formatOnSave setting (default on).
 
 import * as vscode from 'vscode';
 import { formatMarkdown } from './wasm';
@@ -10,7 +10,7 @@ const isMarkdown = (doc: vscode.TextDocument): boolean =>
 
 const formatOnSave = (): boolean =>
   vscode.workspace
-    .getConfiguration('markers')
+    .getConfiguration('open-md')
     .get<boolean>('formatOnSave', true);
 
 /** Whole-document edit replacing the text with its formatted version. */

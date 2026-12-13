@@ -1,12 +1,12 @@
-//! markers desktop backend: Tauri commands that drive `markers-grobid`
+//! open-md desktop backend: Tauri commands that drive `open-md-grobid`
 //! (GROBID service → TEI → Markdown) for the app's dropzone UI.
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use markers_grobid::grobid_client;
-use markers_grobid::metadata::extract_metadata_from_tei;
-use markers_grobid::render::convert_tei_to_md;
+use open_md_grobid::grobid_client;
+use open_md_grobid::metadata::extract_metadata_from_tei;
+use open_md_grobid::render::convert_tei_to_md;
 use serde::{Deserialize, Serialize};
 use tauri_plugin_dialog::DialogExt;
 
@@ -43,14 +43,14 @@ fn pdf_stem(path: &Path) -> String {
         .unwrap_or_else(|| "untitled".to_string())
 }
 
-/// Default output dir: `markers-out/` next to the first PDF.
+/// Default output dir: `open-md-out/` next to the first PDF.
 fn default_out_dir(paths: &[String]) -> Result<PathBuf, String> {
     let first = Path::new(&paths[0]);
     let parent = first
         .parent()
         .map(Path::to_path_buf)
         .unwrap_or_else(|| PathBuf::from("."));
-    Ok(parent.join("markers-out"))
+    Ok(parent.join("open-md-out"))
 }
 
 /// Convert one PDF: ensure TEI (cached if present), render Markdown,
@@ -122,7 +122,7 @@ fn pick_output_dir(app: tauri::AppHandle) -> Option<String> {
 }
 
 /// Convert PDFs at real filesystem paths; writes `<stem>.tei.xml` and
-/// `<stem>.md` into `out_dir` (defaults to `markers-out/` beside the first PDF).
+/// `<stem>.md` into `out_dir` (defaults to `open-md-out/` beside the first PDF).
 #[tauri::command]
 async fn convert_pdfs(
     paths: Vec<String>,
@@ -178,7 +178,7 @@ async fn convert_uploads(files: Vec<UploadFile>) -> Result<Vec<UploadOutcome>, S
     let client = http_client().await?;
     ensure_grobid().await?;
 
-    let tmp = std::env::temp_dir().join(format!("markers-desktop-{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("open-md-desktop-{}", std::process::id()));
     let pdf_dir = tmp.join("pdf");
     let out_dir = tmp.join("out");
     std::fs::create_dir_all(&pdf_dir).map_err(|e| e.to_string())?;
@@ -233,5 +233,5 @@ pub fn run() {
             convert_uploads
         ])
         .run(tauri::generate_context!())
-        .expect("error while running markers desktop");
+        .expect("error while running open-md desktop");
 }

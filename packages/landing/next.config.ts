@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /markers/
-  basePath: NODE_ENV === 'production' ? '/markers' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/markers' : '',
+  // GitHub Pages project site lives under /open.md/
+  basePath: NODE_ENV === 'production' ? '/open.md' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/open.md' : '',
   images: { unoptimized: true },
 };
 

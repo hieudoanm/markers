@@ -63,8 +63,8 @@ jobs:
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@cargo-llvm-cov
 
-      # Interim gate: workspace line coverage is ~48% today (markers-cli and
-      # markers-mcp are near 0%), so 45 keeps CI green while coverage grows
+      # Interim gate: workspace line coverage is ~48% today (open-md-cli and
+      # open-md-mcp are near 0%), so 45 keeps CI green while coverage grows
       # toward the 80% target used in mars. Raise as tests are added.
       - name: Rust coverage
         run: |
@@ -122,26 +122,26 @@ jobs:
       - name: Cache cargo artifacts
         uses: Swatinem/rust-cache@v2.9.3
 
-      - name: Build markers binary (release)
-        run: cargo build --release -p markers-cli
+      - name: Build open-md binary (release)
+        run: cargo build --release -p open-md-cli
 
       - name: Rename binary for release
         shell: bash
         run: |
           case "${{ matrix.os }}" in
-            ubuntu-latest) mv target/release/markers cli-markers-x86_64-unknown-linux-gnu ;;
-            ubuntu-26.04-arm) mv target/release/markers cli-markers-aarch64-unknown-linux-gnu ;;
-            macos-latest) mv target/release/markers cli-markers-aarch64-apple-darwin ;;
-            macos-26-intel) mv target/release/markers cli-markers-x86_64-apple-darwin ;;
-            windows-latest) mv target/release/markers.exe cli-markers-x86_64-pc-windows-msvc.exe ;;
-            windows-11-arm) mv target/release/markers.exe cli-markers-aarch64-pc-windows-msvc.exe ;;
+            ubuntu-latest) mv target/release/open-md cli-open-md-x86_64-unknown-linux-gnu ;;
+            ubuntu-26.04-arm) mv target/release/open-md cli-open-md-aarch64-unknown-linux-gnu ;;
+            macos-latest) mv target/release/open-md cli-open-md-aarch64-apple-darwin ;;
+            macos-26-intel) mv target/release/open-md cli-open-md-x86_64-apple-darwin ;;
+            windows-latest) mv target/release/open-md.exe cli-open-md-x86_64-pc-windows-msvc.exe ;;
+            windows-11-arm) mv target/release/open-md.exe cli-open-md-aarch64-pc-windows-msvc.exe ;;
           esac
 
       - name: Upload CLI binary
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: cli-markers-${{ matrix.os }}
-          path: cli-markers-*
+          name: cli-open-md-${{ matrix.os }}
+          path: cli-open-md-*
           if-no-files-found: error
           retention-days: 7
 
@@ -175,16 +175,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build markers-wasm bindings
-        run: pnpm --filter @markers/wasm run build:wasm
+      - name: Build open-md-wasm bindings
+        run: pnpm --filter @open-md/wasm run build:wasm
 
       - name: Package vsix
-        run: pnpm --filter markers-vscode package
+        run: pnpm --filter open-md-vscode package
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: extension-vscode-markers
+          name: extension-vscode-open-md
           path: packages/extensions/editors/vscode/build/*.vsix
           if-no-files-found: error
           retention-days: 7
@@ -210,7 +210,7 @@ jobs:
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: extension-zed-markers
+          name: extension-zed-open-md
           path: packages/extensions/editors/zed/download/*.tar.gz
           if-no-files-found: error
           retention-days: 7
@@ -245,14 +245,14 @@ jobs:
         run: |
           shopt -s nullglob
           cd packages/extensions/editors/jetbrains/build/distributions
-          for f in markers-jetbrains-*.zip; do
-            mv "$f" "extension-jetbrains-markers-${f#markers-jetbrains-}"
+          for f in open-md-jetbrains-*.zip; do
+            mv "$f" "extension-jetbrains-open-md-${f#open-md-jetbrains-}"
           done
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: extension-jetbrains-markers
+          name: extension-jetbrains-open-md
           path: packages/extensions/editors/jetbrains/build/distributions/*.zip
           if-no-files-found: error
           retention-days: 7
@@ -276,7 +276,7 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           path: dist
-          pattern: '*markers*'
+          pattern: '*open-md*'
           merge-multiple: true
 
       - name: Delete existing latest release
@@ -291,7 +291,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create latest \
-            --title "markers (latest)" \
+            --title "open-md (latest)" \
             --notes-file RELEASE.md \
             --target "$GITHUB_SHA" \
             dist/*

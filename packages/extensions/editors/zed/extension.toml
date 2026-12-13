@@ -1,24 +1,24 @@
-id = "markers"
-name = "markers"
-description = "Markdown tools for markers sites: table of contents, lint and render"
+id = "open-md"
+name = "OpenMD"
+description = "Markdown tools for open-md sites: table of contents, lint and render"
 version = "0.0.1"
 schema_version = 1
 authors = ["Hieu Doan <hieu.doan.professional@gmail.com>"]
-repository = "https://github.com/hieudoanm/markers"
+repository = "https://github.com/hieudoanm/open.md"
 license = "MIT"
 
-[slash_commands.markers-toc]
-description = "Build a table of contents for a Markdown file: /markers-toc <file.md>"
+[slash_commands.open-md-toc]
+description = "Build a table of contents for a Markdown file: /open-md-toc <file.md>"
 requires_argument = true
 
-[slash_commands.markers-lint]
-description = "Lint a Markdown file with markers rules: /markers-lint <file.md>"
+[slash_commands.open-md-lint]
+description = "Lint a Markdown file with open-md rules: /open-md-lint <file.md>"
 requires_argument = true
 
-[slash_commands.markers-render]
-description = "Render a Markdown file to HTML: /markers-render <file.md>"
+[slash_commands.open-md-render]
+description = "Render a Markdown file to HTML: /open-md-render <file.md>"
 requires_argument = true
 
-[slash_commands.markers-format]
-description = "Format a Markdown file with markers rules: /markers-format <file.md>"
+[slash_commands.open-md-format]
+description = "Format a Markdown file with open-md rules: /open-md-format <file.md>"
 requires_argument = true

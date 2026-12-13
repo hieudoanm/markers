@@ -1,7 +1,7 @@
 # AGENTS.md — packages/landing
 
-Next.js marketing/docs site for `markers` → GitHub Pages
-(`https://hieudoanm.github.io/markers/`).
+Next.js marketing/docs site for `open-md` → GitHub Pages
+(`https://hieudoanm.github.io/open.md/`).
 
 ## Commands
 
@@ -45,7 +45,7 @@ pnpm run typecheck
   `<html>`; smooth scroll uses `scroll-smooth motion-reduce:scroll-auto`.
   Markdown-rendered HTML gets utility classes emitted by `lib/docs.ts`, never
   custom CSS. Inline `style={{}}` only for genuinely dynamic values.
-- `output: "export"` must stay; `basePath` is `/markers` in production.
+- `output: "export"` must stay; `basePath` is `/open.md` in production.
 
 ## Validation
 

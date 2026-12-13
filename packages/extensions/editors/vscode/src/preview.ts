@@ -1,5 +1,5 @@
-// Markdown preview: renders the active document through markers-wasm and
-// shows it in a webview styled by the markers theme's md.css. The preview
+// Markdown preview: renders the active document through open-md-wasm and
+// shows it in a webview styled by the open-md theme's md.css. The preview
 // refreshes on edit (debounced) and follows the VS Code color theme.
 
 import * as fs from 'node:fs';
@@ -77,7 +77,7 @@ const refresh = (entry: PreviewEntry): void => {
   entry.panel.webview.html = pageHtml(entry.doc);
 };
 
-/** Opens (or focuses) the markers preview for the given document. */
+/** Opens (or focuses) the open-md preview for the given document. */
 export const showPreview = (doc: vscode.TextDocument): void => {
   const key = doc.uri.toString();
   const existing = previews.get(key);
@@ -87,7 +87,7 @@ export const showPreview = (doc: vscode.TextDocument): void => {
     return;
   }
   const panel = vscode.window.createWebviewPanel(
-    'markers.preview',
+    'openmd.preview',
     `Preview: ${path.basename(doc.uri.fsPath)}`,
     vscode.ViewColumn.Beside,
     { enableScripts: true }
@@ -133,6 +133,6 @@ const openLinkedDoc = (from: vscode.TextDocument, href: string): void => {
   );
   vscode.workspace.openTextDocument(resolved).then(
     (d) => vscode.window.showTextDocument(d),
-    () => vscode.window.showWarningMessage(`markers: cannot open ${target}`)
+    () => vscode.window.showWarningMessage(`open-md: cannot open ${target}`)
   );
 };

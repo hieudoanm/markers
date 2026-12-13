@@ -346,23 +346,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "markers-markdown"
+name = "open-md-markdown"
 version = "0.0.1"
 dependencies = [
- "markers-site",
+ "open-md-site",
  "pulldown-cmark",
 ]
 
 [[package]]
-name = "markers-site"
+name = "open-md-site"
 version = "0.0.1"
 
 [[package]]
-name = "markers-zed"
+name = "open-md-zed"
 version = "0.0.1"
 dependencies = [
- "markers-markdown",
- "markers-site",
+ "open-md-markdown",
+ "open-md-site",
  "zed_extension_api",
 ]
 

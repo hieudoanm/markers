@@ -1271,136 +1271,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
 
 [[package]]
-name = "markers-build"
-version = "0.0.1"
-dependencies = [
- "markers-graph",
- "markers-markdown",
- "markers-site",
- "markers-theme",
-]
-
-[[package]]
-name = "markers-cli"
-version = "0.0.1"
-dependencies = [
- "clap",
- "markers-build",
- "markers-graph",
- "markers-grobid",
- "markers-landing",
- "markers-markdown",
- "markers-site",
- "markers-wiki",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "markers-graph"
-version = "0.0.1"
-dependencies = [
- "markers-markdown",
- "markers-site",
- "pulldown-cmark",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "markers-grobid"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "axum",
- "chrono",
- "futures",
- "reqwest",
- "rmcp",
- "roxmltree",
- "rusqlite",
- "schemars",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "urlencoding",
-]
-
-[[package]]
-name = "markers-landing"
-version = "0.0.1"
-dependencies = [
- "askama",
- "serde",
- "serde_json",
- "serde_yaml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "markers-markdown"
-version = "0.0.1"
-dependencies = [
- "markers-site",
- "pulldown-cmark",
-]
-
-[[package]]
-name = "markers-mcp"
-version = "0.0.1"
-dependencies = [
- "axum",
- "markers-build",
- "markers-graph",
- "markers-markdown",
- "markers-site",
- "rmcp",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "markers-site"
-version = "0.0.1"
-
-[[package]]
-name = "markers-theme"
-version = "0.0.1"
-dependencies = [
- "markers-markdown",
- "markers-site",
-]
-
-[[package]]
-name = "markers-wasm"
-version = "0.0.1"
-dependencies = [
- "markers-markdown",
- "markers-site",
- "serde",
- "serde_json",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "markers-wiki"
-version = "0.0.1"
-dependencies = [
- "htmd",
- "html5ever",
- "markup5ever",
- "markup5ever_rcdom",
- "reqwest",
- "scraper",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "url",
-]
-
-[[package]]
 name = "markup5ever"
 version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1494,6 +1364,136 @@ name = "once_cell_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
+name = "open-md-build"
+version = "0.0.1"
+dependencies = [
+ "open-md-graph",
+ "open-md-markdown",
+ "open-md-site",
+ "open-md-theme",
+]
+
+[[package]]
+name = "open-md-cli"
+version = "0.0.1"
+dependencies = [
+ "clap",
+ "open-md-build",
+ "open-md-graph",
+ "open-md-grobid",
+ "open-md-landing",
+ "open-md-markdown",
+ "open-md-site",
+ "open-md-wiki",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "open-md-graph"
+version = "0.0.1"
+dependencies = [
+ "open-md-markdown",
+ "open-md-site",
+ "pulldown-cmark",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "open-md-grobid"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "axum",
+ "chrono",
+ "futures",
+ "reqwest",
+ "rmcp",
+ "roxmltree",
+ "rusqlite",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "urlencoding",
+]
+
+[[package]]
+name = "open-md-landing"
+version = "0.0.1"
+dependencies = [
+ "askama",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "open-md-markdown"
+version = "0.0.1"
+dependencies = [
+ "open-md-site",
+ "pulldown-cmark",
+]
+
+[[package]]
+name = "open-md-mcp"
+version = "0.0.1"
+dependencies = [
+ "axum",
+ "open-md-build",
+ "open-md-graph",
+ "open-md-markdown",
+ "open-md-site",
+ "rmcp",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "open-md-site"
+version = "0.0.1"
+
+[[package]]
+name = "open-md-theme"
+version = "0.0.1"
+dependencies = [
+ "open-md-markdown",
+ "open-md-site",
+]
+
+[[package]]
+name = "open-md-wasm"
+version = "0.0.1"
+dependencies = [
+ "open-md-markdown",
+ "open-md-site",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "open-md-wiki"
+version = "0.0.1"
+dependencies = [
+ "htmd",
+ "html5ever",
+ "markup5ever",
+ "markup5ever_rcdom",
+ "reqwest",
+ "scraper",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "url",
+]
 
 [[package]]
 name = "openssl-probe"

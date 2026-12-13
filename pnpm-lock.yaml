@@ -207,7 +207,7 @@ importers:
         specifier: 2.11.14
         version: 2.11.14
 
-  crates/markers-wasm: {}
+  crates/open-md-wasm: {}
 
   packages/desktop:
     dependencies:
@@ -266,9 +266,9 @@ importers:
 
   packages/extensions/editors/vscode:
     dependencies:
-      '@markers/wasm':
+      '@open-md/wasm':
         specifier: workspace:*
-        version: link:../../../../crates/markers-wasm
+        version: link:../../../../crates/open-md-wasm
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1

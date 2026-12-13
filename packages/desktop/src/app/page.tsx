@@ -143,7 +143,7 @@ export default function DesktopPage() {
           <div className="card-body items-center gap-3 py-16 text-center">
             <h1 className="text-2xl font-semibold">Desktop only</h1>
             <p className="text-base-content/60 max-w-md">
-              PDF → TEI/Markdown conversion runs inside the markers desktop app
+              PDF → TEI/Markdown conversion runs inside the open-md desktop app
               (Tauri). This page is a browser view — download the desktop build
               to convert files locally.
             </p>

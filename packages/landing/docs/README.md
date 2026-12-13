@@ -3,23 +3,23 @@ title: Documentation
 order: 0
 ---
 
-# markers documentation
+# OpenMD documentation
 
-`markers` turns a folder of Markdown files into a complete static website —
+`open-md` turns a folder of Markdown files into a complete static website —
 clean URLs, generated navigation, light/dark themes, and an interactive graph of
 how pages link together. No build pipeline, no runtime, no configuration file
 required: **one Rust binary**.
 
 ```bash
-markers build ./docs
+open-md build ./docs
 ```
 
 ## Quick start
 
 ```bash
-markers init my-site          # scaffold docs/index.md + an example page
-markers serve my-site/docs    # build + serve on http://localhost:8080
-markers build my-site/docs --output my-site/dist
+open-md init my-site          # scaffold docs/index.md + an example page
+open-md serve my-site/docs    # build + serve on http://localhost:8080
+open-md build my-site/docs --output my-site/dist
 ```
 
 See [Getting started](guide/getting-started.md) for installation and your first
@@ -41,25 +41,25 @@ site.
   page-to-page links on every build.
 - **[Wikipedia import](guide/features.md#wikipedia-markdown)** — article URL →
   clean Markdown, with a BFS crawler for whole sections.
-- **[MCP server](guide/features.md#mcp-server)** — `markers-mcp` exposes build
+- **[MCP server](guide/features.md#mcp-server)** — `open-md-mcp` exposes build
   and inspection tools to AI agents over stdio.
 
 ## Guides
 
 - **[Getting started](guide/getting-started.md)** — install, scaffold, build.
 - **[Commands](guide/commands.md)** — every CLI command and flag.
-- **[Configuration](guide/configuration.md)** — frontmatter, `markers.yaml`,
+- **[Configuration](guide/configuration.md)** — frontmatter, `open-md.yaml`,
   `basePath`, URL rules.
 - **[Markdown](content/markdown.md)** — GFM syntax, heading ids, alerts, link
   rewriting.
 - **[Theming](content/theming.md)** — palettes, tokens, the dark-mode toggle.
-- **[Graph](content/graph.md)** — the page-link graph and `markers graph`
+- **[Graph](content/graph.md)** — the page-link graph and `open-md graph`
   outputs.
-- **[Wikipedia](content/wiki.md)** — `markers wiki convert` /
-  `markers wiki info`.
+- **[Wikipedia](content/wiki.md)** — `open-md wiki convert` /
+  `open-md wiki info`.
 - **[Editor extensions](project/extensions.md)** — VS Code, Zed and JetBrains
   integrations.
-- **[MCP server](project/mcp.md)** — client setup and the five `markers_*`
+- **[MCP server](project/mcp.md)** — client setup and the five `open_md_*`
   tools.
 - **[Scripts](project/scripts.md)** — installers and the `examples.sh` crawler.
 - **[Deploy](project/deploy.md)** — GitHub Pages workflow and other static
@@ -68,7 +68,7 @@ site.
 ## Internals
 
 - **[Architecture](project/architecture.md)** — the Cargo workspace, the build
-  pipeline, and how to develop `markers` itself.
+  pipeline, and how to develop `open-md` itself.
 
 ## Installation guides
 

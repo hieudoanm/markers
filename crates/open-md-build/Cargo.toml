@@ -1,0 +1,12 @@
+[package]
+name = "open-md-build"
+version = "0.0.1"
+edition = "2021"
+description = "Static site build pipeline for open-md"
+license = "GPL-3.0"
+
+[dependencies]
+open-md-graph = { path = "../open-md-graph" }
+open-md-markdown = { path = "../open-md-markdown" }
+open-md-site = { path = "../open-md-site" }
+open-md-theme = { path = "../open-md-theme" }

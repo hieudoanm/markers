@@ -1,5 +1,5 @@
 // Editing commands in the spirit of Markdown All in One: wrap toggles for
-// inline markers and line transforms for headings and lists. All operate on
+// inline open-md and line transforms for headings and lists. All operate on
 // the active selection (or its covered lines) in one undoable edit.
 
 import * as vscode from 'vscode';
@@ -7,7 +7,7 @@ import * as vscode from 'vscode';
 const requireEditor = (): vscode.TextEditor | undefined => {
   const editor = vscode.window.activeTextEditor;
   if (!editor || editor.document.languageId !== 'markdown') {
-    vscode.window.showWarningMessage('markers: open a Markdown file first');
+    vscode.window.showWarningMessage('open-md: open a Markdown file first');
     return undefined;
   }
   return editor;
@@ -140,12 +140,12 @@ export const registerEditCommands = (
   const reg = (name: string, fn: () => unknown): void => {
     context.subscriptions.push(vscode.commands.registerCommand(name, fn));
   };
-  reg('markers.toggleBold', () => toggleWrap('**'));
-  reg('markers.toggleItalic', () => toggleWrap('*'));
-  reg('markers.toggleStrikethrough', () => toggleWrap('~~'));
-  reg('markers.toggleInlineCode', () => toggleWrap('`'));
-  reg('markers.toggleHeading', toggleHeading);
-  reg('markers.toggleBulletList', toggleBulletList);
-  reg('markers.toggleOrderedList', toggleOrderedList);
-  reg('markers.toggleTaskList', toggleTaskList);
+  reg('openmd.toggleBold', () => toggleWrap('**'));
+  reg('openmd.toggleItalic', () => toggleWrap('*'));
+  reg('openmd.toggleStrikethrough', () => toggleWrap('~~'));
+  reg('openmd.toggleInlineCode', () => toggleWrap('`'));
+  reg('openmd.toggleHeading', toggleHeading);
+  reg('openmd.toggleBulletList', toggleBulletList);
+  reg('openmd.toggleOrderedList', toggleOrderedList);
+  reg('openmd.toggleTaskList', toggleTaskList);
 };

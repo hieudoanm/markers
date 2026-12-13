@@ -1,4 +1,4 @@
-// Site commands: thin wrappers over the `markers` CLI (build, graph,
+// Site commands: thin wrappers over the `open-md` CLI (build, graph,
 // serve). The binary path is configurable; commands run at the workspace
 // root with the configured content/output dirs.
 
@@ -6,19 +6,19 @@ import * as vscode from 'vscode';
 import { spawn } from 'node:child_process';
 
 const config = (key: string): string =>
-  vscode.workspace.getConfiguration('markers').get<string>(key, '');
+  vscode.workspace.getConfiguration('open-md').get<string>(key, '');
 
-const cliPath = (): string => config('cliPath') || 'markers';
+const cliPath = (): string => config('cliPath') || 'open-md';
 
 const workspaceRoot = (): string | undefined =>
   vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
 
-/** Runs `markers <args>` in the workspace root; reports output. */
-const runMarkers = (args: string[]): Promise<number> =>
+/** Runs `open-md <args>` in the workspace root; reports output. */
+const runOpenMD = (args: string[]): Promise<number> =>
   new Promise((resolve) => {
     const root = workspaceRoot();
     if (!root) {
-      vscode.window.showWarningMessage('markers: no workspace folder open');
+      vscode.window.showWarningMessage('open-md: no workspace folder open');
       resolve(1);
       return;
     }
@@ -28,7 +28,7 @@ const runMarkers = (args: string[]): Promise<number> =>
     proc.stderr.on('data', (d) => (out += d));
     proc.on('error', (e) => {
       vscode.window.showErrorMessage(
-        `markers: failed to run "${cliPath()}": ${e.message} — install it or set markers.cliPath`
+        `open-md: failed to run "${cliPath()}": ${e.message} — install it or set openmd.cliPath`
       );
       resolve(1);
     });
@@ -36,10 +36,10 @@ const runMarkers = (args: string[]): Promise<number> =>
       const tail = out.trim().split('\n').slice(-3).join('\n');
       if (code === 0) {
         vscode.window.showInformationMessage(
-          `markers ${args[0]}: ${tail || 'done'}`
+          `open-md ${args[0]}: ${tail || 'done'}`
         );
       } else {
-        vscode.window.showErrorMessage(`markers ${args[0]} failed:\n${tail}`);
+        vscode.window.showErrorMessage(`open-md ${args[0]} failed:\n${tail}`);
       }
       resolve(code ?? 1);
     });
@@ -55,25 +55,25 @@ export const registerSiteCommands = (
   context: vscode.ExtensionContext
 ): void => {
   context.subscriptions.push(
-    vscode.commands.registerCommand('markers.buildSite', () =>
-      runMarkers(buildArgs())
+    vscode.commands.registerCommand('openmd.buildSite', () =>
+      runOpenMD(buildArgs())
     ),
-    vscode.commands.registerCommand('markers.buildGraph', () => {
+    vscode.commands.registerCommand('openmd.buildGraph', () => {
       const content = config('contentDir') || 'docs';
-      return runMarkers(['graph', content]);
+      return runOpenMD(['graph', content]);
     }),
-    vscode.commands.registerCommand('markers.serveSite', () => {
+    vscode.commands.registerCommand('openmd.serveSite', () => {
       const port = vscode.workspace
-        .getConfiguration('markers')
+        .getConfiguration('open-md')
         .get<number>('servePort', 8080);
       const content = config('contentDir') || 'docs';
       const output = config('outputDir') || 'dist';
       const root = workspaceRoot();
       if (!root) {
-        vscode.window.showWarningMessage('markers: no workspace folder open');
+        vscode.window.showWarningMessage('open-md: no workspace folder open');
         return;
       }
-      // `markers serve <content> -o <output> -p <port>` — long-running.
+      // `open-md serve <content> -o <output> -p <port>` — long-running.
       const proc = spawn(
         cliPath(),
         ['serve', content, '-o', output, '-p', String(port)],
@@ -81,11 +81,11 @@ export const registerSiteCommands = (
       );
       proc.on('error', (e) =>
         vscode.window.showErrorMessage(
-          `markers: failed to run "${cliPath()}": ${e.message}`
+          `open-md: failed to run "${cliPath()}": ${e.message}`
         )
       );
       vscode.window.showInformationMessage(
-        `markers: serving on http://localhost:${port}`
+        `open-md: serving on http://localhost:${port}`
       );
       void vscode.env.openExternal(
         vscode.Uri.parse(`http://localhost:${port}`)

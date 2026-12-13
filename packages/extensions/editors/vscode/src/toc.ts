@@ -4,8 +4,8 @@
 import * as vscode from 'vscode';
 import { render } from './wasm';
 
-const OPEN = '<!-- markers:toc -->';
-const CLOSE = '<!-- /markers:toc -->';
+const OPEN = '<!-- open-md:toc -->';
+const CLOSE = '<!-- /open-md:toc -->';
 const HEADING = '## Contents';
 
 interface TocEntry {
@@ -35,11 +35,11 @@ const afterFrontmatter = (text: string): number => {
   return eol === -1 ? text.length : eol + 1;
 };
 
-/** Inserts or refreshes the markers TOC block in the active document. */
+/** Inserts or refreshes the open-md TOC block in the active document. */
 export const insertToc = async (): Promise<void> => {
   const editor = vscode.window.activeTextEditor;
   if (!editor || editor.document.languageId !== 'markdown') {
-    vscode.window.showWarningMessage('markers: open a Markdown file first');
+    vscode.window.showWarningMessage('open-md: open a Markdown file first');
     return;
   }
   const doc = editor.document;
@@ -48,7 +48,7 @@ export const insertToc = async (): Promise<void> => {
   const list = tocMarkdown(outline);
   if (!list) {
     vscode.window.showInformationMessage(
-      'markers: no headings found for a TOC'
+      'open-md: no headings found for a TOC'
     );
     return;
   }

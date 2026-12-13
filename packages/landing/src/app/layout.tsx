@@ -5,13 +5,13 @@ import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('markers-theme');if(!t){t='markers-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('open-md-theme');if(!t){t='open-md-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/markers';
+const GITHUB = 'https://github.com/hieudoanm/open.md';
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/markers/logo.svg' : '/logo.png';
+  process.env.NODE_ENV === 'production' ? '/open.md/logo.svg' : '/logo.png';
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'vs docsify', href: '#compare' },
@@ -21,13 +21,13 @@ const NAV_LINKS = [
   { label: 'Downloads', href: '/downloads/' },
 ];
 
-const BASE = process.env.NODE_ENV === 'production' ? '/markers' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.md' : '';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/markers/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.md/'),
   title: {
-    default: 'markers — static site generator for Markdown docs',
-    template: '%s — markers',
+    default: 'OpenMD — static site generator for Markdown docs',
+    template: '%s — OpenMD',
   },
   description:
     'A single Rust binary that turns a folder of Markdown into a fast, self-contained static site — clean URLs, navigation, themes, a page graph, and a Wikipedia importer. No Node, no runtime.',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     'MCP server',
     'no Node.js',
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/markers' }],
+  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/open.md' }],
   category: 'software',
   icons: {
     icon: [
@@ -49,12 +49,12 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    siteName: 'markers',
+    siteName: 'OpenMD',
     type: 'website',
-    title: 'markers — static site generator for Markdown docs',
+    title: 'OpenMD — static site generator for Markdown docs',
     description:
       'Markdown folders → static HTML in one Rust binary. Clean URLs, themes, graphs, Wikipedia import, MCP server.',
-    url: 'https://hieudoanm.github.io/markers/',
+    url: 'https://hieudoanm.github.io/open.md/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -65,19 +65,19 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'markers',
-      url: 'https://hieudoanm.github.io/markers/',
+      name: 'OpenMD',
+      url: 'https://hieudoanm.github.io/open.md/',
       description:
         'A single Rust binary that turns a folder of Markdown into a fast, self-contained static site — clean URLs, navigation, themes, a page graph, and a Wikipedia importer. No Node, no runtime.',
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'markers',
+      name: 'OpenMD',
       applicationCategory: 'DeveloperApplication',
       description:
         'A single Rust binary that turns a folder of Markdown into a fast, self-contained static site — clean URLs, navigation, themes, a page graph, and a Wikipedia importer. No Node, no runtime.',
-      url: 'https://hieudoanm.github.io/markers/',
-      codeRepository: 'https://github.com/hieudoanm/markers',
+      url: 'https://hieudoanm.github.io/open.md/',
+      codeRepository: 'https://github.com/hieudoanm/open.md',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -90,7 +90,7 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="markers-dark"
+    data-theme="open-md-dark"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
     <body className="bg-base-100 text-base-content m-0 leading-relaxed">
@@ -100,14 +100,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="markers"
+        name="OpenMD"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="markers"
+        name="open.md"
         tagline="Static sites from Markdown, in one Rust binary · MIT"
         githubUrl={GITHUB}
       />

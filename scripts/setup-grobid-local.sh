@@ -3,7 +3,7 @@
 #
 # Downloads the GROBID source release, builds the standalone service +
 # grobid-home distributions with Gradle (needs OpenJDK 21), and installs
-# them under ~/.local/share/markers/grobid/ where `markers grobid`
+# them under ~/.local/share/open-md/grobid/ where `open-md grobid`
 # auto-detects them (override with GROBID_LOCAL_BIN).
 #
 # Usage: scripts/setup-grobid-local.sh [version]   (default: 0.9.1)
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 VERSION="${1:-0.9.1}"
-INSTALL_DIR="${GROBID_LOCAL_HOME:-$HOME/.local/share/markers/grobid}"
+INSTALL_DIR="${GROBID_LOCAL_HOME:-$HOME/.local/share/open-md/grobid}"
 WORK_DIR="$(mktemp -d -t grobid-build)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
@@ -65,7 +65,7 @@ find "$INSTALL_DIR/grobid-home/pdfalto" -type f \( -name 'pdfalto' -o -name 'pdf
 
 cat <<EOF
 
-Done. `markers grobid` auto-detects:
+Done. `open-md grobid` auto-detects:
   $INSTALL_DIR/grobid-service/bin/grobid-service
 
 First run starts the JVM service automatically (models load lazily).

@@ -1,8 +1,8 @@
 {
-  "name": "@markers/workspace",
+  "name": "@open-md/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Markers",
+  "description": "OpenMD",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

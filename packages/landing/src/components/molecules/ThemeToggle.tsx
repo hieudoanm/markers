@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'markers-theme';
-export const LIGHT_THEME = 'markers-light';
-export const DARK_THEME = 'markers-dark';
+export const THEME_STORAGE_KEY = 'open-md-theme';
+export const LIGHT_THEME = 'open-md-light';
+export const DARK_THEME = 'open-md-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

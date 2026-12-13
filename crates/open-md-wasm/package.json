@@ -1,0 +1,35 @@
+{
+  "name": "@open-md/wasm",
+  "version": "0.0.1",
+  "description": "open-md - WebAssembly bindings for open-md-markdown",
+  "types": "./pkg/open_md_wasm.d.ts",
+  "main": "./pkg/open_md_wasm.js",
+  "exports": {
+    ".": {
+      "types": "./pkg/open_md_wasm.d.ts",
+      "import": "./pkg/open_md_wasm.js"
+    }
+  },
+  "keywords": [
+    "open-md",
+    "markdown",
+    "wasm"
+  ],
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26.15.0"
+  },
+  "scripts": {
+    "lint": "make lint",
+    "test": "make test",
+    "build:wasm": "make build-wasm",
+    "build": "make build",
+    "format": "make format"
+  }
+}

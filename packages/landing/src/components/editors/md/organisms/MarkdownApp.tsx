@@ -101,7 +101,7 @@ export const MarkdownApp: FC = () => {
   useEffect(() => {
     document.title = activeNote
       ? `${activeNote.title} - Markdown`
-      : 'Markdown - markers';
+      : 'Markdown - open-md';
   }, [activeNote]);
 
   useEffect(() => {

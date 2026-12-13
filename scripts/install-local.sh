@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Install markers from a local clone.
+# Install open-md from a local clone.
 #
-#   git clone https://github.com/hieudoanm/markers
-#   cd markers && ./scripts/install-local.sh            # CLI (default)
+#   git clone https://github.com/hieudoanm/open.md
+#   cd open-md && ./scripts/install-local.sh            # CLI (default)
 #   ./scripts/install-local.sh --vscode                # VS Code extension
 #   ./scripts/install-local.sh --zed                   # Zed extension
 #   ./scripts/install-local.sh --jetbrains             # JetBrains plugin
@@ -24,12 +24,12 @@ usage() {
   cat <<'EOF'
 Usage: install-local.sh [--cli|--vscode|--zed|--jetbrains] [DEST]
 
-  --cli        Build markers + markers-mcp and install into $PREFIX/bin
+  --cli        Build open-md + open-md-mcp and install into $PREFIX/bin
                (default; PREFIX defaults to ~/.local)
   --vscode     Build the VS Code extension and install
-               extension-vscode-markers.vsix via the 'code' CLI
+               extension-vscode-open-md.vsix via the 'code' CLI
   --zed        Build the Zed extension (wasm32-wasip2) and point you at
-               the source dir (Install Dev Extension — markers-* are
+               the source dir (Install Dev Extension — open-md-* are
                path dependencies)
   --jetbrains  Build the JetBrains plugin zip (./gradlew buildPlugin)
 
@@ -63,10 +63,10 @@ install_cli() {
 
   mkdir -p "$bin_dir"
 
-  log "Building markers (release)"
-  cargo build --release --manifest-path "$ROOT/Cargo.toml" -p markers-cli -p markers-mcp
+  log "Building open-md (release)"
+  cargo build --release --manifest-path "$ROOT/Cargo.toml" -p open-md-cli -p open-md-mcp
 
-  for bin in markers markers-mcp; do
+  for bin in open-md open-md-mcp; do
     local src="$ROOT/target/release/$bin"
     [ -x "$src" ] || die "expected binary $src not found"
     install -m 0755 "$src" "$bin_dir/$bin"
@@ -78,7 +78,7 @@ install_cli() {
     *) log "note: $bin_dir is not on your PATH — add: export PATH=\"$bin_dir:\$PATH\"" ;;
   esac
 
-  log "done: $("$bin_dir/markers" --version 2>/dev/null || echo markers)"
+  log "done: $("$bin_dir/open-md" --version 2>/dev/null || echo open-md)"
 }
 
 # --- VS Code (.vsix) --------------------------------------------------------
@@ -87,7 +87,7 @@ install_vscode() {
   log "Building VS Code extension (wasm + vsix)"
   rm -rf "$VSCODE_DIR/dist" "$VSCODE_DIR/build"
   (cd "$VSCODE_DIR" && pnpm build:wasm && pnpm package)
-  local vsix="$VSCODE_DIR/build/extension-vscode-markers.vsix"
+  local vsix="$VSCODE_DIR/build/extension-vscode-open-md.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
 
   local dir="$DEST"
@@ -97,26 +97,26 @@ install_vscode() {
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed markers-vscode"
+      log "Installed open-md-vscode"
     else
-      log "code --install-extension failed; copied $dir/extension-vscode-markers.vsix"
-      cp "$vsix" "$dir/extension-vscode-markers.vsix"
+      log "code --install-extension failed; copied $dir/extension-vscode-open-md.vsix"
+      cp "$vsix" "$dir/extension-vscode-open-md.vsix"
     fi
   else
-    cp "$vsix" "$dir/extension-vscode-markers.vsix"
-    log "Copied $dir/extension-vscode-markers.vsix"
+    cp "$vsix" "$dir/extension-vscode-open-md.vsix"
+    log "Copied $dir/extension-vscode-open-md.vsix"
     cat <<EOF
 
 Next steps (VS Code):
   The 'code' CLI was not found. Install the extension manually:
   1. Open VS Code → Extensions view (Cmd+Shift+X)
   2. Click "…" → "Install from VSIX…"
-  3. Pick: $dir/extension-vscode-markers.vsix
+  3. Pick: $dir/extension-vscode-open-md.vsix
 EOF
   fi
 }
 
-# --- Zed (source dir — markers-* are path dependencies) ----------------------
+# --- Zed (source dir — open-md-* are path dependencies) ----------------------
 install_zed() {
   command -v cargo >/dev/null 2>&1 || die "cargo not found; install Rust from https://rustup.rs"
   command -v make >/dev/null 2>&1 || die "make not found"
@@ -132,7 +132,7 @@ Next steps (Zed):
   1. Open the command palette → "zed: install extension"
   2. Choose "Install Dev Extension"
   3. Select: $ZED_DIR
-  The extension links markers-markdown/markers-site by path, so it must
+  The extension links open-md-markdown/open-md-site by path, so it must
   build from this checkout. Then use /toc, /lint, /render or /format in
   the assistant panel.
 EOF
@@ -151,15 +151,15 @@ install_jetbrains() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$zip" "$dir/extension-jetbrains-markers.zip"
-  log "Copied $dir/extension-jetbrains-markers.zip"
+  cp "$zip" "$dir/extension-jetbrains-open-md.zip"
+  log "Copied $dir/extension-jetbrains-open-md.zip"
   cat <<EOF
 
 Next steps (JetBrains):
   1. Open Settings → Plugins → ⚙ → "Install Plugin from Disk…"
-  2. Pick: $dir/extension-jetbrains-markers.zip
-  The plugin shells out to the 'markers' CLI — install it too
-  (./scripts/install-local.sh) or set the path in Settings → Tools → markers.
+  2. Pick: $dir/extension-jetbrains-open-md.zip
+  The plugin shells out to the 'open-md' CLI — install it too
+  (./scripts/install-local.sh) or set the path in Settings → Tools → open-md.
 EOF
 }
 

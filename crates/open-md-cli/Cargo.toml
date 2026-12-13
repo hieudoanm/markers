@@ -1,0 +1,22 @@
+[package]
+name = "open-md-cli"
+version = "0.0.1"
+edition = "2021"
+description = "Command-line interface for open-md: build, init, graph, serve"
+license = "GPL-3.0"
+
+[[bin]]
+name = "open-md"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "=4.6.10", features = ["derive"] }
+open-md-build = { path = "../open-md-build" }
+open-md-graph = { path = "../open-md-graph" }
+open-md-grobid = { path = "../open-md-grobid" }
+open-md-landing = { path = "../open-md-landing" }
+open-md-markdown = { path = "../open-md-markdown" }
+open-md-site = { path = "../open-md-site" }
+open-md-wiki = { path = "../open-md-wiki" }
+serde_json = "=1.0.157"
+tokio = { version = "=1.54.2", features = ["rt-multi-thread"] }

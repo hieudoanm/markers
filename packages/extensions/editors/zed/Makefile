@@ -8,7 +8,7 @@ build:
 
 package: build
 	mkdir -p $(OUT)
-	tar -czf $(OUT)/extension-zed-markers.tar.gz \
+	tar -czf $(OUT)/extension-zed-open-md.tar.gz \
 		extension.toml Cargo.toml Cargo.lock src
 
 clean:

@@ -1,24 +1,24 @@
-// markers — Zed extension.
+// open-md — Zed extension.
 //
 // Zed's extension API has no file-write or command-palette surface for
 // worktrees (only read-text-file, process spawn, downloads into the
 // extension dir, and slash-command text output), so the extension embeds
-// `markers-markdown` directly and returns results as slash-command text —
+// `open-md-markdown` directly and returns results as slash-command text —
 // the assistant (or the user) can then write them where needed.
 //
 // Commands (all take a worktree-relative Markdown path):
-//   /markers-toc <file.md>      nested TOC from the rendered outline
-//   /markers-lint <file.md>     markers lint rules as a list
-//   /markers-render <file.md>   rendered HTML
-//   /markers-format <file.md>   formatted Markdown (frontmatter preserved)
+//   /open-md-toc <file.md>      nested TOC from the rendered outline
+//   /open-md-lint <file.md>     open-md lint rules as a list
+//   /open-md-render <file.md>   rendered HTML
+//   /open-md-format <file.md>   formatted Markdown (frontmatter preserved)
 
-use markers_markdown::{format, lint, render};
-use markers_site::frontmatter;
+use open_md_markdown::{format, lint, render};
+use open_md_site::frontmatter;
 use zed_extension_api::{self as zed};
 
-struct MarkersExtension;
+struct OpenMDExtension;
 
-impl zed::Extension for MarkersExtension {
+impl zed::Extension for OpenMDExtension {
     fn new() -> Self {
         Self
     }
@@ -32,7 +32,7 @@ impl zed::Extension for MarkersExtension {
         let worktree = worktree.ok_or("no worktree available")?;
         let rel = args
             .first()
-            .ok_or("usage: /markers-<cmd> <file.md>")?
+            .ok_or("usage: /open-md-<cmd> <file.md>")?
             .to_string();
         if !rel.to_lowercase().ends_with(".md") {
             return Err("expected a .md path".into());
@@ -46,14 +46,14 @@ impl zed::Extension for MarkersExtension {
         match command.name.as_str() {
             // Format needs the raw text — frontmatter is preserved, not
             // stripped like the other commands.
-            "markers-format" => Ok(text_output(format::format(&text))),
+            "open-md-format" => Ok(text_output(format::format(&text))),
             _ => {
                 let (fm, body) = frontmatter::split(&text).map_err(|e| e.to_string())?;
                 let fm_title = fm.and_then(|f| f.title);
                 match command.name.as_str() {
-                    "markers-toc" => toc(&rel, body),
-                    "markers-lint" => lint_cmd(body),
-                    "markers-render" => render_cmd(&rel, body, fm_title),
+                    "open-md-toc" => toc(&rel, body),
+                    "open-md-lint" => lint_cmd(body),
+                    "open-md-render" => render_cmd(&rel, body, fm_title),
                     other => Err(format!("unknown command: {other}")),
                 }
             }
@@ -62,7 +62,7 @@ impl zed::Extension for MarkersExtension {
 }
 
 /// Renders the outline into a nested Markdown TOC (same shape the VS Code
-/// extension inserts between `<!-- markers:toc -->` markers).
+/// extension inserts between `<!-- open-md:toc -->` open-md).
 fn toc(rel: &str, body: &str) -> zed::Result<zed::SlashCommandOutput> {
     let r = render(rel, body, None);
     if r.outline.is_empty() {
@@ -113,4 +113,4 @@ fn text_output(text: String) -> zed::SlashCommandOutput {
     }
 }
 
-zed::register_extension!(MarkersExtension);
+zed::register_extension!(OpenMDExtension);

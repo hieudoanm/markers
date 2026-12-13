@@ -1,0 +1,27 @@
+$ make test
+cargo test
+    Blocking waiting for file lock on build directory
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.10
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling serde_derive v1.0.230
+   Compiling wasm-bindgen-macro v0.2.130
+   Compiling wasm-bindgen v0.2.130
+   Compiling open-md-wasm v0.0.1 (/Users/hieudoan/git/github.com/hieudoanm/open.md/crates/open-md-wasm)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.41s
+     Running unittests src/lib.rs (/Users/hieudoan/git/github.com/hieudoanm/open.md/target/debug/build/open-md-wasm/8350aa6bf7f916d2/out/open_md_wasm-8350aa6bf7f916d2)
+
+running 2 tests
+test tests::lint_without_frontmatter_unchanged ... ok
+test tests::lint_lines_account_for_frontmatter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests open_md_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

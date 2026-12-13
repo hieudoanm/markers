@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
-group = "io.github.hieudoanm.markers.idea"
+group = "io.github.hieudoanm.openmd.idea"
 version = "0.0.1"
 
 repositories {
@@ -39,8 +39,8 @@ kover {
         filters {
             excludes {
                 classes(
-                    "com.markers.idea.MarkersSettings*",
-                    "com.markers.idea.actions.*",
+                    "com.openmd.idea.OpenMDSettings*",
+                    "com.openmd.idea.actions.*",
                 )
             }
         }
@@ -55,14 +55,14 @@ kover {
 
 intellijPlatform {
     pluginConfiguration {
-        id = "io.github.hieudoanm.markers.idea"
-        name = "markers — Static Site Generator"
+        id = "io.github.hieudoanm.openmd.idea"
+        name = "open-md — Static Site Generator"
         version = "0.0.1"
         description = """
-            Build, graph and serve Markdown sites with the `markers` CLI:
-            `markers build`, `markers graph`, `markers serve`, `markers init`.
+            Build, graph and serve Markdown sites with the `open-md` CLI:
+            `open-md build`, `open-md graph`, `open-md serve`, `open-md init`.
             Content/output directories and the CLI path are configurable in
-            Settings → Tools → markers.
+            Settings → Tools → open-md.
         """.trimIndent()
         vendor {
             name = "hieudoanm"

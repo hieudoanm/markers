@@ -3,13 +3,13 @@
 | Layer     | Technology                                             |
 | --------- | ------------------------------------------------------ |
 | Core      | Rust (Cargo workspace `crates/*`)                      |
-| CLI       | `markers-cli` — clap, thin                             |
-| Markdown  | `markers-markdown` — one-pass MD→HTML                  |
-| Site      | `markers-site` — zero-dep foundation                   |
-| Theme     | `markers-theme` — `include_str!` assets                |
-| Graph     | `markers-graph` — canvas viewer, no deps               |
-| Ingestion | `markers-wiki` (Wikipedia), `markers-grobid` (PDF/TEI) |
-| MCP       | `markers-mcp` — stdio JSON-RPC                         |
+| CLI       | `open-md-cli` — clap, thin                             |
+| Markdown  | `open-md-markdown` — one-pass MD→HTML                  |
+| Site      | `open-md-site` — zero-dep foundation                   |
+| Theme     | `open-md-theme` — `include_str!` assets                |
+| Graph     | `open-md-graph` — canvas viewer, no deps               |
+| Ingestion | `open-md-wiki` (Wikipedia), `open-md-grobid` (PDF/TEI) |
+| MCP       | `open-md-mcp` — stdio JSON-RPC                         |
 | Landing   | Next.js static export → GitHub Pages                   |
 | Desktop   | `packages/desktop` wrapper                             |
 | Styles    | `packages/styles/md.scss` → `md.css`                   |

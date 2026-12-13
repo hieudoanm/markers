@@ -1,0 +1,10 @@
+[package]
+name = "open-md-markdown"
+version = "0.0.1"
+edition = "2021"
+description = "Markdown rendering for open-md: HTML, outlines, alerts, link rewriting"
+license = "GPL-3.0"
+
+[dependencies]
+open-md-site = { path = "../open-md-site" }
+pulldown-cmark = { version = "=0.13.6", default-features = false, features = ["html"] }

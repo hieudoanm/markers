@@ -1,9 +1,9 @@
-# @markers/landing
+# @open-md/landing
 
-Documentation site for [markers](https://hieudoanm.github.io/markers/) — the
+Documentation site for [open-md](https://hieudoanm.github.io/open.md/) — the
 static site generator. Next.js 16 App Router, static export
 (`output: "export"`), Tailwind CSS v4 + DaisyUI 5, deployed to GitHub Pages
-under `/markers/`.
+under `/open-md/`.
 
 ## Commands
 
@@ -26,7 +26,7 @@ pnpm test       # vitest
 ## Conventions
 
 - Keep `output: "export"` — static HTML only.
-- `basePath` is `/markers` in production.
-- Theme `markers`/`markers-dark` via `data-theme`.
-- CLI binary lives in `crates/markers-cli`; docs content updates should stay in
+- `basePath` is `/open-md` in production.
+- Theme `open-md`/`open-md-dark` via `data-theme`.
+- CLI binary lives in `crates/open-md-cli`; docs content updates should stay in
   sync with `crates/` behaviour and the repo-root `docs/` spec set.

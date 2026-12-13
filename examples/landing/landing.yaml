@@ -1,12 +1,12 @@
 # landing.yaml — the single content source for your landing page.
 #
-#   markers landing validate   # check that this file is valid
-#   markers landing build      # generate index.html from this file
+#   open-md landing validate   # check that this file is valid
+#   open-md landing build      # generate index.html from this file
 #
 # Every field below has placeholder text and a short "what to do" hint.
 # Attributes like mark, badge, and icon are emoji; keep them quoted so the
 # intent is explicit. All fields marked "required" must be non-empty for
-# `markers landing validate` to pass.
+# `open-md landing validate` to pass.
 #
 # Type: the "docs" layout is a documentation landing page — required
 # hero.headline + hero.subheadline lead into docs.packages: at least one card
@@ -15,7 +15,7 @@
 #
 # Open Graph: the optional site.og block fills the <head> so a shared link
 # renders a card. title, description and site_name fall back to the site
-# values, and url and image only appear when you set them. `markers landing build`
+# values, and url and image only appear when you set them. `open-md landing build`
 # also writes a 1200 x 630 og/og.svg from the card copy and the theme above:
 # kicker becomes the small line above the title, tags the chips in the right
 # panel, and site.name the monogram. Convert it to the PNG that image points
@@ -42,7 +42,7 @@ theme:
   radius: '10px' #   corner radius (not a color)
 
 site: # used in the navbar, <title>, and meta description
-  name: Markers Docs # [required] your product or site name
+  name: OpenMD Docs # [required] your product or site name
   mark: '🌄' # [optional] emoji shown next to the name
   description: >- # [required] one sentence used for <meta name="description">
     Everything you need to build flat pages.
@@ -100,7 +100,7 @@ docs: # the topic-card grid
     type: product
     site:
       name: My thing
-    markers landing build
+    open-md landing build
 
 cta: # the closing call to action
   icon: '🧭' # [optional] emoji above the heading
@@ -112,7 +112,7 @@ cta: # the closing call to action
     href: 'https://github.com/hieudoanm/hieudoanm.github.io'
 
 footer: # the simple footer row
-  copyright: '© 2026 Markers' # [required] shown first in the footer
+  copyright: '© 2026 OpenMD' # [required] shown first in the footer
   links: # [required] footer links; use the same items as nav
     - label: Guides
       href: '#docs'

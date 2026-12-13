@@ -1,14 +1,14 @@
 # 06 — API Specification
 
-## CLI (`markers-cli`, clap)
+## CLI (`open-md-cli`, clap)
 
-- `markers build <content_dir> [output_dir]` — build a static site.
-- `markers graph <dir>` — emit `graph.html`/`graph.json`/`graph.dot`.
-- `markers --help` — full surface.
+- `open-md build <content_dir> [output_dir]` — build a static site.
+- `open-md graph <dir>` — emit `graph.html`/`graph.json`/`graph.dot`.
+- `open-md --help` — full surface.
 
-## MCP (`markers-mcp`)
+## MCP (`open-md-mcp`)
 
-Stdio JSON-RPC server exposing `markers_*` tools for docs
+Stdio JSON-RPC server exposing `open_md_*` tools for docs
 search/read/build operations.
 
 ## Site contract

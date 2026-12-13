@@ -8,5 +8,5 @@
   load-bearing surface under test.
 - **Gates** — `cargo clippy --workspace --all-targets -- -D warnings` and
   `cargo fmt --all -- --check`.
-- **Acceptance:** `cargo test --workspace` green; `markers build`
+- **Acceptance:** `cargo test --workspace` green; `open-md build`
   produces a working static site.

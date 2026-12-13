@@ -5,17 +5,17 @@ order: 4
 
 # Landing pages
 
-`markers landing` generates a **single-page static site** from one
+`open-md landing` generates a **single-page static site** from one
 `landing.yaml` — no Node.js, no JavaScript runtime, no build step beyond the CLI
 itself. It is a port of the Go `landify` tool: strict YAML in, self-contained
 HTML/CSS/SVG out.
 
 ```bash
-markers landing new --page-type product   # scaffold an annotated landing.yaml
-markers landing validate             # strict schema check
-markers landing build -o public/     # render the site
-markers landing preview --dir public # serve it locally
-markers landing themes               # list the 64 built-in presets
+open-md landing new --page-type product   # scaffold an annotated landing.yaml
+open-md landing validate             # strict schema check
+open-md landing build -o public/     # render the site
+open-md landing preview --dir public # serve it locally
+open-md landing themes               # list the 64 built-in presets
 ```
 
 ## Page types
@@ -45,7 +45,7 @@ theme are pure CSS driven by custom properties.
 
 Two ways to set colors:
 
-- **`theme: <name>`** — one of 64 built-in presets (`markers landing themes`
+- **`theme: <name>`** — one of 64 built-in presets (`open-md landing themes`
   lists them all; lookup is case-insensitive). `--theme <name>` on `build`
   overrides the YAML value.
 - **`theme:` block** — explicit `base`, `primary`, `secondary`, `neutral`,
@@ -80,7 +80,7 @@ Unknown fields are rejected — `validate` catches typos before `build`.
 
 ## Build output
 
-`markers landing build -o public/index.html` writes into the output directory:
+`open-md landing build -o public/index.html` writes into the output directory:
 
 | File               | Contents                                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------ |
@@ -109,10 +109,10 @@ rsvg-convert -o public/og/og.png public/og/og.svg
 ```
 
 The
-[`examples/landing`](https://github.com/hieudoanm/markers/tree/master/examples/landing)
+[`examples/landing`](https://github.com/hieudoanm/open.md/tree/master/examples/landing)
 directory in this repository is a working `docs`-type config —
 `./scripts/examples.sh --landing` runs the full pipeline against it.
 
 ## Commands
 
-The full flag reference lives in [Commands](commands.md#markers-landing).
+The full flag reference lives in [Commands](commands.md#open-md-landing).

@@ -1,0 +1,10 @@
+[package]
+name = "open-md-theme"
+version = "0.0.1"
+edition = "2021"
+description = "Embedded theme assets and page templates for open-md"
+license = "GPL-3.0"
+
+[dependencies]
+open-md-markdown = { path = "../open-md-markdown" }
+open-md-site = { path = "../open-md-site" }

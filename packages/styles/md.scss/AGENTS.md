@@ -2,12 +2,12 @@
 
 ## Overview
 
-This module was migrated into the `markers` repository (`packages/styles/md.scss`). It
+This module was migrated into the `open-md` repository (`packages/styles/md.scss`). It
 remains a **standalone pnpm project** — the Cargo workspace does not build
-it. `markers` ships a compiled copy embedded at
-`crates/markers-theme/assets/md.css`; after stylesheet changes, run
+it. `open-md` ships a compiled copy embedded at
+`crates/open-md-theme/assets/md.css`; after stylesheet changes, run
 `pnpm run build` here and copy `dist/md.css` to that path, then rebuild
-`markers`.
+`open-md`.
 
 ## Commands
 

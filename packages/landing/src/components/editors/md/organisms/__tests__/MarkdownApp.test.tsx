@@ -349,7 +349,7 @@ describe('MarkdownApp', () => {
       screen.getByRole('heading', { name: 'Empty vault' })
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Vault' })).toBeInTheDocument();
-    expect(document.title).toBe('Markdown - markers');
+    expect(document.title).toBe('Markdown - open-md');
 
     act(() => {
       mockOnEditorChange?.('ignored');

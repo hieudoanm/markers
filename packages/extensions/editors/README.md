@@ -1,20 +1,20 @@
-# markers — editor extensions
+# open-md — editor extensions
 
-Editor integrations for [markers](https://github.com/hieudoanm/markers) —
-Markdown editing and static-site preview powered by the `markers` toolchain.
+Editor integrations for [open-md](https://github.com/hieudoanm/open.md) —
+Markdown editing and static-site preview powered by the `open-md` toolchain.
 
 | Editor    | Directory    | Stack           | How it works                                                        |
 | --------- | ------------ | --------------- | ------------------------------------------------------------------- |
-| VS Code   | `vscode/`    | TypeScript+wasm | Markdown support + `markers-wasm` preview (`markers-vscode`)        |
-| Zed       | `zed/`       | Rust → wasm     | Language recognition for Markdown/markers workflows (`markers-zed`) |
+| VS Code   | `vscode/`    | TypeScript+wasm | Markdown support + `open-md-wasm` preview (`open-md-vscode`)        |
+| Zed       | `zed/`       | Rust → wasm     | Language recognition for Markdown/open-md workflows (`open-md-zed`) |
 | JetBrains | `jetbrains/` | —               | Placeholder — not implemented yet                                   |
 
 ## Build
 
 ```bash
-# VS Code — first build compiles crates/markers-wasm via wasm-pack
-pnpm --filter markers-vscode build
-pnpm --filter markers-vscode package        # → build/extension-vscode-markers.vsix
+# VS Code — first build compiles crates/open-md-wasm via wasm-pack
+pnpm --filter open-md-vscode build
+pnpm --filter open-md-vscode package        # → build/extension-vscode-open-md.vsix
 
 # Zed
 make -C packages/extensions/editors/zed package

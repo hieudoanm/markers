@@ -1,17 +1,17 @@
 [package]
-name = "markers-zed"
+name = "open-md-zed"
 version = "0.0.1"
 edition = "2021"
-description = "Zed extension: Markdown TOC, lint and render via markers-markdown"
+description = "Zed extension: Markdown TOC, lint and render via open-md-markdown"
 license = "MIT"
-repository = "https://github.com/hieudoanm/markers"
+repository = "https://github.com/hieudoanm/open.md"
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-markers-markdown = { path = "../../../../crates/markers-markdown" }
-markers-site = { path = "../../../../crates/markers-site" }
+open-md-markdown = { path = "../../../../crates/open-md-markdown" }
+open-md-site = { path = "../../../../crates/open-md-site" }
 zed_extension_api = "=0.7.0"
 
 [profile.release]

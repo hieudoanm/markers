@@ -6,23 +6,23 @@ for details.
 ## Crate map
 
 ```
-markers-cli (clap, thin)
+open-md-cli (clap, thin)
    │
-   ├── markers-build ──► build(content_dir, output_dir)
-   │      ├── markers-markdown  (MD→HTML, outline, edges)
-   │      ├── markers-site      (frontmatter, url_for_source, resolver)
-   │      ├── markers-theme     (include_str! assets)
-   │      └── markers-graph     (link graph + canvas viewer)
-   ├── markers-wiki    (Wikipedia → MD, resumable)
-   ├── markers-grobid  (PDF → TEI/MD)
-   ├── markers-mcp     (MCP stdio server, markers_* tools)
-   └── markers-landing (OG/landing asset generation)
+   ├── open-md-build ──► build(content_dir, output_dir)
+   │      ├── open-md-markdown  (MD→HTML, outline, edges)
+   │      ├── open-md-site      (frontmatter, url_for_source, resolver)
+   │      ├── open-md-theme     (include_str! assets)
+   │      └── open-md-graph     (link graph + canvas viewer)
+   ├── open-md-wiki    (Wikipedia → MD, resumable)
+   ├── open-md-grobid  (PDF → TEI/MD)
+   ├── open-md-mcp     (MCP stdio server, open_md_* tools)
+   └── open-md-landing (OG/landing asset generation)
 ```
 
 ## Key decisions
 
-- **Thin CLI:** all logic in library crates; `markers-cli` only parses
-  args and calls `markers-build`.
+- **Thin CLI:** all logic in library crates; `open-md-cli` only parses
+  args and calls `open-md-build`.
 - **Deterministic offline builds:** the site pipeline never touches the
   network — output is reproducible.
 - **URL mapping is the contract:** `url_for_source` + trailing-slash URLs
@@ -30,7 +30,7 @@ markers-cli (clap, thin)
   public URL scheme.
 - **Self-contained themes:** assets embedded via `include_str!` — the
   binary emits fully static sites with no external CSS/JS deps.
-- **Graph as data + viewer:** `markers graph` emits `.html`/`.json`/`.dot`
+- **Graph as data + viewer:** `open-md graph` emits `.html`/`.json`/`.dot`
   so the graph is consumable by humans and tools.
 
 ---
@@ -41,25 +41,25 @@ See [`AGENTS.md`](../AGENTS.md) for the authoritative crate list.
 
 ```
 content_dir (Markdown + frontmatter)
-   │ markers-build::build(content_dir, output_dir)
-   ├── markers-site     parse frontmatter, url_for_source, resolve links
-   ├── markers-markdown one pass → HTML + outline + edges
-   ├── markers-theme    embedded assets (include_str!) → CSS/JS
-   └── markers-graph    page-link graph → graph.html/.json/.dot
+   │ open-md-build::build(content_dir, output_dir)
+   ├── open-md-site     parse frontmatter, url_for_source, resolve links
+   ├── open-md-markdown one pass → HTML + outline + edges
+   ├── open-md-theme    embedded assets (include_str!) → CSS/JS
+   └── open-md-graph    page-link graph → graph.html/.json/.dot
    ▼
 static site (clean URLs, file-tree nav, light/dark, graph page)
 ```
 
 ## Ingestion pipelines (separate from site serving)
 
-- `markers-wiki` — Wikipedia → Markdown (`WikiClient`, resumable).
-- `markers-grobid` — academic PDF corpus → TEI/Markdown.
+- `open-md-wiki` — Wikipedia → Markdown (`WikiClient`, resumable).
+- `open-md-grobid` — academic PDF corpus → TEI/Markdown.
 
 ## Interfaces
 
-- `markers-cli` — clap binary (`build`, `graph`).
-- `markers-mcp` — MCP stdio server, `markers_*` tools.
-- `markers-landing` — OG/landing asset generation (Rust).
+- `open-md-cli` — clap binary (`build`, `graph`).
+- `open-md-mcp` — MCP stdio server, `open_md_*` tools.
+- `open-md-landing` — OG/landing asset generation (Rust).
 
 ## Key decisions
 

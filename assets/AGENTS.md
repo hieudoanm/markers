@@ -1,6 +1,6 @@
 # AGENTS.md — assets/
 
-Branding asset pipeline for markers. Read `README.md` for the layout; this file
+Branding asset pipeline for open-md. Read `README.md` for the layout; this file
 holds the rules agents must not break.
 
 ## Rules

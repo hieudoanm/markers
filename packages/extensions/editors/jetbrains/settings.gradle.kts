@@ -1,1 +1,1 @@
-rootProject.name = "markers-jetbrains"
+rootProject.name = "open-md-jetbrains"

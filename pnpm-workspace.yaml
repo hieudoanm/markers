@@ -1,6 +1,6 @@
 packages:
   - 'packages/**'
-  - 'crates/markers-wasm'
+  - 'crates/open-md-wasm'
 
 minimumReleaseAge: 0
 

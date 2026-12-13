@@ -1,8 +1,8 @@
-# markers — Rust static site generator
+# open-md — Rust static site generator
 # Common tasks: make help
 
 CARGO ?= cargo
-MARKERS ?= $(CARGO) run --release -p markers-cli --
+OPENMD ?= $(CARGO) run --release -p open-md-cli --
 PORT ?= 8080
 
 .PHONY: help build release run serve docs test lint fmt fmt-check clippy \
@@ -15,14 +15,14 @@ help: ## Show this help
 build: ## Debug build (workspace)
 	$(CARGO) build
 
-release: ## Release build of the markers CLI
-	$(CARGO) build --release -p markers-cli
+release: ## Release build of the open-md CLI
+	$(CARGO) build --release -p open-md-cli
 
-run: release ## Run markers CLI: make run -- build docs --output dist
-	./target/release/markers $(ARGS)
+run: release ## Run open-md CLI: make run -- build docs --output dist
+	./target/release/open-md $(ARGS)
 
-serve: release ## Serve the docs content with markers on :$(PORT)
-	./target/release/markers serve packages/landing/docs --port $(PORT)
+serve: release ## Serve the docs content with open-md on :$(PORT)
+	./target/release/open-md serve packages/landing/docs --port $(PORT)
 
 landing: ## Build the landing site (Next.js static export) → packages/landing/out
 	pnpm -C packages/landing install --frozen-lockfile
@@ -53,8 +53,8 @@ ci-deploy: ## CI flow + stage .page and build _site (like a master push)
 examples: ## Wikipedia crawl + demo site (see scripts/examples.sh --help)
 	./scripts/examples.sh $(ARGS)
 
-install: release ## Install markers to ~/.local/bin
-	cp target/release/markers $${HOME}/.local/bin/markers
+install: release ## Install open-md to ~/.local/bin
+	cp target/release/open-md $${HOME}/.local/bin/open-md
 
 clean: ## Remove build outputs and generated sites
 	$(CARGO) clean

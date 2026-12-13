@@ -1,11 +1,11 @@
 [package]
-name = "markers-desktop"
+name = "open-md-desktop"
 version = "0.0.1"
-description = "markers desktop app — PDF to TEI/Markdown via GROBID"
+description = "open-md desktop app — PDF to TEI/Markdown via GROBID"
 edition = "2021"
 rust-version = "1.85"
 
-# Standalone crate: not part of the markers Rust workspace.
+# Standalone crate: not part of the open-md Rust workspace.
 [workspace]
 
 [build-dependencies]
@@ -19,4 +19,4 @@ serde_json = "=1.0.157"
 reqwest = { version = "=0.13.5", features = ["json", "multipart"] }
 tokio = { version = "=1.54.2", features = ["full"] }
 anyhow = "=1.0.105"
-markers-grobid = { path = "../../../crates/markers-grobid" }
+open-md-grobid = { path = "../../../crates/open-md-grobid" }

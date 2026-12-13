@@ -2,14 +2,14 @@
 
 | Feature         | Crate                     | Description                                  |
 | --------------- | ------------------------- | -------------------------------------------- |
-| Build           | markers-build             | `build(content_dir, output_dir)` pipeline    |
-| Markdown        | markers-markdown          | One-pass MD→HTML + outline + edges           |
-| Site foundation | markers-site              | Frontmatter, URL mapping, resolver, escaping |
-| Themes          | markers-theme             | Self-contained assets (`include_str!`)       |
-| Graph           | markers-graph             | Page-link graph + canvas viewer              |
-| Wiki            | markers-wiki              | Wikipedia → Markdown (resumable)             |
-| Grobid          | markers-grobid            | Academic PDF → TEI/Markdown                  |
-| MCP             | markers-mcp               | `markers_*` tools over stdio                 |
-| Landing assets  | markers-landing           | OG image generation                          |
-| CLI             | markers-cli               | `markers` binary (clap)                      |
+| Build           | open-md-build             | `build(content_dir, output_dir)` pipeline    |
+| Markdown        | open-md-markdown          | One-pass MD→HTML + outline + edges           |
+| Site foundation | open-md-site              | Frontmatter, URL mapping, resolver, escaping |
+| Themes          | open-md-theme             | Self-contained assets (`include_str!`)       |
+| Graph           | open-md-graph             | Page-link graph + canvas viewer              |
+| Wiki            | open-md-wiki              | Wikipedia → Markdown (resumable)             |
+| Grobid          | open-md-grobid            | Academic PDF → TEI/Markdown                  |
+| MCP             | open-md-mcp               | `open_md_*` tools over stdio                 |
+| Landing assets  | open-md-landing           | OG image generation                          |
+| CLI             | open-md-cli               | `open-md` binary (clap)                      |
 | Web packages    | packages/landing, desktop | Marketing site + app wrapper                 |

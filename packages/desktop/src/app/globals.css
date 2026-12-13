@@ -1,11 +1,11 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: markers --default;
+  themes: open-md --default;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'markers';
+  name: 'open-md';
   default: true;
   color-scheme: 'light';
   --color-base-100: #ffffff;

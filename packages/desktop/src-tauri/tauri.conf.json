@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "markers Desktop",
+  "productName": "open-md Desktop",
   "version": "0.0.1",
-  "identifier": "io.github.hieudoanm.markers",
+  "identifier": "io.github.hieudoanm.open-md",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Markers",
+        "title": "OpenMD",
         "width": 960,
         "height": 720,
         "minWidth": 640,

@@ -30,7 +30,7 @@ const EDITORS: EditorCard[] = [
       'A single-file Markdown editor with a live rendered preview. Everything stays in this tab — no account, no upload.',
     points: [
       'CodeMirror editor with Markdown syntax highlighting',
-      'Live preview rendered by the same engine as markers sites',
+      'Live preview rendered by the same engine as open-md sites',
       'Works offline once loaded',
     ],
     icon: PiFileMd,
