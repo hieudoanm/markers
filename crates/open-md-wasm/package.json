@@ -21,6 +21,18 @@
     "url": "https://hieudoanm.github.io"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hieudoanm/open.md.git"
+  },
+  "homepage": "https://github.com/hieudoanm/open.md",
+  "bugs": {
+    "url": "https://github.com/hieudoanm/open.md/issues"
+  },
+  "files": [
+    "pkg"
+  ],
+  "sideEffects": false,
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "26.15.0"
