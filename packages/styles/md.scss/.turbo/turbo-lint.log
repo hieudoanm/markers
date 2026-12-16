@@ -1,8 +1,0 @@
-$ stylelint "src/**/*.scss"
-
-src/core/_code.scss
-  123:15  ✖  Expected list.index instead of index  scss/no-global-function-names
-
-✖ 1 problem (1 error, 0 warnings)
-
-[ELIFECYCLE] Command failed with exit code 2.

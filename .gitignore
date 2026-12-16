@@ -16,3 +16,5 @@ node_modules/
 
 # Generated wasm-bindgen output
 crates/open-md-wasm/pkg/
+
+.turbo
